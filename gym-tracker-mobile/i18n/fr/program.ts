@@ -89,6 +89,8 @@ export const program = {
     namePlaceholder: 'Ex. Épaules, Haut B…',
     nameA11y: 'Nom de la séance',
     rename: 'Renommer',
+    nicknameHint: 'Affiché partout, même par la voix. L’historique et la progression ne changent pas.',
+    nicknameReset: 'Reprendre « {name} »',
     remove: 'Supprimer la séance',
     removeTitle: 'Supprimer « {name} » ?',
     removeText: 'Elle sort de ton programme. Les séances déjà faites restent dans ton historique.',

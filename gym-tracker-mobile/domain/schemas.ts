@@ -220,6 +220,7 @@ const settingsFields = {
   gymChain: z.string().max(40).nullable(),
   programName: z.string().trim().min(1).max(NAME_MAX).nullable(),
   exerciseNicknames: keptRecord(z.string().trim().min(1).max(NAME_MAX)),
+  dayNicknames: keptRecord(z.string().trim().min(1).max(NAME_MAX)),
 };
 
 /** Settings are merged over the defaults: every field is optional here. */

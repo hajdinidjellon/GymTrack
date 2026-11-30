@@ -335,6 +335,7 @@ export const domain: Dictionary['domain'] = {
 
   nicknames: {
     taken: 'Another exercise already has this name.',
+    dayTaken: 'Another session already has this name.',
   },
 
   customProgram: {

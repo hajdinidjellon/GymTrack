@@ -40,6 +40,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   gymChain: null,
   programName: null,
   exerciseNicknames: {},
+  dayNicknames: {},
 };
 
 /**
