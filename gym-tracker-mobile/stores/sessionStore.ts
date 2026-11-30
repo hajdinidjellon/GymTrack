@@ -296,6 +296,22 @@ export const useSessionStore = create<SessionStore>()(
         afterCurrentChanged(previous);
       };
 
+      /** The OS notification, the in-app timeout and the off-screen alarm for the rest now set. */
+      const scheduleRestEnd = () => {
+        const session = get().activeSession!;
+        const leftMs = session.restEndsAt! - Date.now();
+        // Notification gérée par l'OS : elle sonne même app en arrière-plan
+        void scheduleRestCompleteNotification(
+          Math.max(1, Math.ceil(leftMs / 1000)),
+          Session.nextSetSummary(session, formatKg),
+          settings().restBell,
+        );
+        armRestEnd(leftMs);
+        // Validated from the lock screen, the app stays in the background: the alarm right away
+        syncOffScreenAlarm();
+        askNotificationsOnce();
+      };
+
       return {
         activeSession: null,
         restAlarm: false,
@@ -490,24 +506,13 @@ export const useSessionStore = create<SessionStore>()(
         startRestTimer: (seconds, from = Date.now()) => {
           if (!get().activeSession) return;
           apply((s) => Session.startRest(s, seconds, from));
-          const session = get().activeSession!;
-          const leftMs = session.restEndsAt! - Date.now();
-          // Notification gérée par l'OS : elle sonne même app en arrière-plan
-          void scheduleRestCompleteNotification(
-            Math.max(1, Math.ceil(leftMs / 1000)),
-            Session.nextSetSummary(session, formatKg),
-            settings().restBell,
-          );
-          armRestEnd(leftMs);
-          // Validated from the lock screen, the app stays in the background: the alarm right away
-          syncOffScreenAlarm();
-          askNotificationsOnce();
+          scheduleRestEnd();
         },
 
         addRestTime: (seconds) => {
-          const session = get().activeSession;
-          if (session?.restEndsAt == null) return;
-          get().startRestTimer(Session.restLeft(session, Date.now()) + seconds);
+          if (get().activeSession?.restEndsAt == null) return;
+          apply((s) => Session.addToRest(s, seconds, Date.now()));
+          scheduleRestEnd();
         },
 
         stopRestTimer: () => {

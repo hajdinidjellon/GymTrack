@@ -8,6 +8,7 @@ import {
 } from '@/services/notifications';
 import { cancelRestAlarm, requestAlarmPermission, scheduleRestAlarm } from '@/services/alarmKit';
 import { playRestBell, startRestAlarm, stopRestAlarm } from '@/services/sound';
+import * as Session from '@/domain/session';
 import { REST_ALARM_MAX_MS, useSessionStore } from '@/stores/sessionStore';
 import { DEFAULT_SETTINGS, useSettingsStore } from '@/stores/settingsStore';
 import { useWorkoutStore } from '@/stores/workoutStore';
@@ -253,7 +254,17 @@ describe('rest timer', () => {
     store().completeSet('bench', 0);
     jest.advanceTimersByTime(30_000);
     store().addRestTime(30);
-    expect(session().restDuration).toBe(120);
+    // 90 s left + 30: 120 s left out of 150, the gauge does not start full again
+    expect(Session.restLeft(session(), Date.now())).toBe(120);
+    expect(session().restDuration).toBe(150);
+  });
+
+  it('takes time off the current rest without restarting the gauge', () => {
+    store().completeSet('bench', 0);
+    jest.advanceTimersByTime(30_000);
+    store().addRestTime(-15);
+    expect(Session.restLeft(session(), Date.now())).toBe(75);
+    expect(session().restDuration).toBe(105);
   });
 
   it('can be skipped', () => {

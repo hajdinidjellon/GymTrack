@@ -73,7 +73,7 @@ export const domain = {
 
   effort: {
     easy: 'Facile',
-    good: 'Juste bien',
+    good: 'Bien',
     max: 'À fond',
   },
 

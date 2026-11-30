@@ -201,6 +201,31 @@ describe('rest', () => {
     expect(Session.restLeft(s, 200_000)).toBe(0);
     expect(Session.restLeft(Session.endRest(s), 0)).toBe(0);
   });
+
+  it('moves the end and the total together on −15 s / +15 s, so the gauge keeps its place', () => {
+    const s = Session.startRest(session([bench()]), 90, 0);
+    const less = Session.addToRest(s, -15, 30_000);
+    expect(Session.restLeft(less, 30_000)).toBe(45);
+    expect(less.restDuration).toBe(75);
+    const more = Session.addToRest(s, 15, 30_000);
+    expect(Session.restLeft(more, 30_000)).toBe(75);
+    expect(more.restDuration).toBe(105);
+  });
+
+  it('never takes the rest under 1 s, and leaves a session at work alone', () => {
+    const s = Session.startRest(session([bench()]), 90, 0);
+    const end = Session.addToRest(s, -15, 80_000);
+    expect(Session.restLeft(end, 80_000)).toBe(1);
+    expect(end.restDuration).toBe(81);
+    const working = Session.endRest(s);
+    expect(Session.addToRest(working, 15, 0)).toBe(working);
+  });
+
+  it('keeps the total at least what is left, for a rest saved without one', () => {
+    const s = { ...Session.startRest(session([bench()]), 90, 0), restDuration: null };
+    const more = Session.addToRest(s, 15, 0);
+    expect(more.restDuration).toBe(105);
+  });
 });
 
 describe('timing the sets', () => {

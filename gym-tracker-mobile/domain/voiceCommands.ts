@@ -75,6 +75,8 @@ const PHRASES: [string, VoiceCommand][] = [
   ['valide', { kind: 'validate' }],
   ['fait', { kind: 'validate' }],
   ['done', { kind: 'validate' }],
+  // After the validations: "bien fait" validates
+  ['bien', { kind: 'effort', effort: 'good' }],
 ];
 
 /** Lowercase words without accents or punctuation: "C'est fait !" → "c est fait". */
@@ -107,4 +109,14 @@ export function parseCommand(heard: string): VoiceCommand | null {
 }
 
 /** Words the recognizer should expect: it hears them better. */
-export const COMMAND_WORDS = ['fait', 'valide', 'plus tard', 'facile', 'juste bien', 'à fond', 'trop dur', 'on y va'];
+export const COMMAND_WORDS = [
+  'fait',
+  'valide',
+  'plus tard',
+  'facile',
+  'bien',
+  'juste bien',
+  'à fond',
+  'trop dur',
+  'on y va',
+];

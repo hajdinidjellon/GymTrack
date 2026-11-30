@@ -44,7 +44,7 @@ export const profile = {
     rpe: 'RPE précis',
     rpeOn: 'De 6 à 10',
     rpeOff: 'Non',
-    rpeHint: 'Après une série, la note RPE de 6 à 10 au lieu de Facile / Juste bien / À fond. Touche pour changer.',
+    rpeHint: 'Après une série, la note RPE de 6 à 10 au lieu de Facile / Bien / À fond. Touche pour changer.',
   },
   language: {
     title: 'Langue',

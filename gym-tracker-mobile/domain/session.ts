@@ -349,6 +349,21 @@ export function startRest(session: ActiveSession, seconds: number, now: number):
   return { ...session, restEndsAt: now + duration * 1000, restDuration: duration };
 }
 
+/**
+ * −15 s / +15 s on a running rest: the end moves and so does the total, so the gauge keeps its place
+ * instead of starting full again. Never under 1 s left.
+ */
+export function addToRest(session: ActiveSession, seconds: number, now: number): ActiveSession {
+  if (session.restEndsAt == null) return session;
+  const left = restLeft(session, now);
+  const shift = Math.max(1, left + seconds) - left;
+  return {
+    ...session,
+    restEndsAt: session.restEndsAt + shift * 1000,
+    restDuration: Math.max(left + shift, (session.restDuration ?? left) + shift),
+  };
+}
+
 export function endRest(session: ActiveSession): ActiveSession {
   return { ...session, restEndsAt: null, restDuration: null };
 }
