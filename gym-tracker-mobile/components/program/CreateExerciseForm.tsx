@@ -32,7 +32,8 @@ interface Props {
   /** An own exercise to change instead of creating one. */
   editing?: CustomExercise;
   onCreated: (def: ExerciseDef) => void;
-  onCancel: () => void;
+  /** An "Annuler" under the main button; left out where the screen already has its own "Fermer". */
+  onCancel?: () => void;
 }
 
 /** Name, muscle, equipment, kind: a new exercise the app then treats like the others. */
@@ -176,7 +177,9 @@ export function CreateExerciseForm({
           size="small"
           onPress={save}
         />
-        <StickerButton label={t('program.create.back')} variant="secondary" size="small" onPress={onCancel} />
+        {onCancel ? (
+          <StickerButton label={t('common.cancel')} variant="secondary" size="small" onPress={onCancel} />
+        ) : null}
       </View>
     </View>
   );
