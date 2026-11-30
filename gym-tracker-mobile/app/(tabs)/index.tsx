@@ -22,8 +22,7 @@ import {
   type PlannedLift,
 } from '@/domain/sessionBuilder';
 import { isProgress } from '@/domain/progression';
-import { weekDays } from '@/domain/stats';
-import { weekStreak, workoutsThisWeek } from '@/domain/week';
+import { weekStreak } from '@/domain/week';
 import { type ChoosableDay, choosableDays, getSplit, isOffered } from '@/domain/programs';
 import { latestWorkoutDate, suggestedSplit, SWITCH_AFTER } from '@/domain/programSwitch';
 import { nextScheduled, whenLabel } from '@/domain/schedule';
@@ -50,7 +49,7 @@ import { PressableScale } from '@/components/ui/PressableScale';
 import { ChevronRight } from '@/components/ui/icons';
 import { Barbell } from '@/components/disc/Barbell';
 import { usePerSide } from '@/components/disc/LoadedBar';
-import { WeekStrip } from '@/components/stats/WeekStrip';
+import { WeekCalendar } from '@/components/stats/WeekCalendar';
 import { RunningCard } from '@/components/session/RunningCard';
 import { RecoveryEmailPrompt } from '@/components/account/RecoveryEmailPrompt';
 import { DayPicker } from '@/components/program/DayPicker';
@@ -194,20 +193,12 @@ export default function Today() {
 function WeekCard() {
   const perWeek = useProfileStore((s) => s.profile?.program.perWeek ?? 3);
   const workouts = useWorkoutStore((s) => s.workouts);
-  const done = workoutsThisWeek(workouts).length;
-  const left = Math.max(0, perWeek - done);
 
   return (
     <>
-      <SectionTitle title={t('home.week.title')} first />
-      <StickerCard style={{ gap: space.md }}>
-        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space.sm }}>
-          <Text size={15} weight="bold" style={{ flex: 1 }}>
-            {left === 0 ? t('home.week.reached') : t('home.week.left', { count: left })}
-          </Text>
-          <Chip tone={left === 0 ? 'success' : 'neutral'} label={`${done}/${perWeek}`} />
-        </View>
-        <WeekStrip days={weekDays(workouts)} />
+      <SectionTitle title={t('home.week.section')} first />
+      <StickerCard>
+        <WeekCalendar workouts={workouts} perWeek={perWeek} />
       </StickerCard>
     </>
   );

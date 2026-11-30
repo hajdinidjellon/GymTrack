@@ -14,6 +14,7 @@ const week: WeekDay[] = Array.from({ length: 7 }, (_, i) => ({
   done: i === 0 || i === 2,
   today: i === 3,
   future: i > 3,
+  workoutIds: i === 0 || i === 2 ? [`w${i}`] : [],
 }));
 
 describe('InsightsCard', () => {

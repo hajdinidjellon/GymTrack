@@ -30,21 +30,64 @@ export interface WeekDay {
   done: boolean;
   today: boolean;
   future: boolean;
+  /** The sessions of that day, newest first: a tap opens them. */
+  workoutIds: string[];
 }
 
-/** Monday to Sunday of the current week, with the days trained. */
-export function weekDays(workouts: Workout[], now = new Date()): WeekDay[] {
+function dayOf(workouts: Workout[], date: Date, now: Date, letter: string): WeekDay {
+  const that = workouts.filter((w) => sameDay(new Date(w.date), date));
+  return {
+    letter,
+    date,
+    done: that.length > 0,
+    today: sameDay(date, now),
+    future: date.getTime() > now.getTime() && !sameDay(date, now),
+    workoutIds: that.sort((a, b) => b.date.localeCompare(a.date)).map((w) => w.id),
+  };
+}
+
+/** Monday to Sunday of the current week, or of `weeksBack` weeks before it, with the days trained. */
+export function weekDays(workouts: Workout[], now = new Date(), weeksBack = 0): WeekDay[] {
   const monday = startOfWeek(now);
-  return LETTERS.map((letter, i) => {
-    const date = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + i);
-    return {
+  return LETTERS.map((letter, i) =>
+    dayOf(
+      workouts,
+      new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + i - 7 * weeksBack),
+      now,
       letter,
-      date,
-      done: workouts.some((w) => sameDay(new Date(w.date), date)),
-      today: sameDay(date, now),
-      future: date.getTime() > now.getTime() && !sameDay(date, now),
-    };
-  });
+    ),
+  );
+}
+
+/** Sessions in the week `weeksBack` weeks before this one. */
+export function sessionsInWeek(workouts: Workout[], now = new Date(), weeksBack = 0): number {
+  return weekDays(workouts, now, weeksBack).reduce((n, d) => n + d.workoutIds.length, 0);
+}
+
+export interface MonthDay extends WeekDay {
+  /** A day of the month shown, not one of the weeks around it. */
+  inMonth: boolean;
+}
+
+/**
+ * The month `monthsBack` months before this one, in weeks from Monday to Sunday: the first and
+ * last weeks carry the days of the months around it (`inMonth` false).
+ */
+export function monthWeeks(workouts: Workout[], now = new Date(), monthsBack = 0): MonthDay[][] {
+  const first = new Date(now.getFullYear(), now.getMonth() - monthsBack, 1);
+  const month = first.getMonth();
+  const weeks: MonthDay[][] = [];
+  for (let monday = startOfWeek(first); ;) {
+    weeks.push(
+      LETTERS.map((letter, i) => {
+        const date = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + i);
+        return { ...dayOf(workouts, date, now, letter), inMonth: date.getMonth() === month };
+      }),
+    );
+    monday = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + 7);
+    if (monday.getMonth() !== month) break;
+  }
+  return weeks;
 }
 
 export interface WeekVolume {
