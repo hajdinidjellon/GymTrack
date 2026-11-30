@@ -25,6 +25,7 @@ export const session: Dictionary['session'] = {
     exerciseHint: 'Opens the settings of this exercise',
     finish: 'End',
     exerciseOf: '· exercise {n} of {total}',
+    clockA11y: 'Session started {time} ago',
     setOf: 'Set {n} of {total}',
     nextSetOf: 'Next set {n} of {total}',
     setDone: 'Set {n} done',

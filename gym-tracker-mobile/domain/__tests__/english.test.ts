@@ -109,6 +109,8 @@ describe('labels in English', () => {
     expect(formatDay(new Date(2026, 9, 20))).toBe('Tuesday, Oct 20');
     expect(formatShortDay(new Date(2026, 9, 20).toISOString())).toBe('Tue, Oct 20');
     expect(formatClock(90)).toBe('1:30');
+    expect(formatClock(3599)).toBe('59:59');
+    expect(formatClock(3900)).toBe('1:05:00');
     expect(listFr(['a', 'b', 'c'])).toBe('a, b and c');
     setLocale('fr');
     expect(formatThousands(4800)).toBe('4\u202f800');

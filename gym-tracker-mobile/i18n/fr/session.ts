@@ -25,6 +25,7 @@ export const session = {
     exerciseHint: 'Ouvre les réglages de cet exercice',
     finish: 'Terminer',
     exerciseOf: '· exercice {n} sur {total}',
+    clockA11y: 'Séance commencée il y a {time}',
     setOf: 'Série {n} sur {total}',
     nextSetOf: 'Prochaine série {n} sur {total}',
     setDone: 'Série {n} validée',
