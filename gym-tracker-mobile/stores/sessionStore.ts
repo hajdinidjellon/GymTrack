@@ -101,6 +101,8 @@ interface SessionStore {
   voiceCommand: (command: VoiceCommand) => void;
   /** A held set just started (after the countdown): a tap in the hand, "C'est parti". */
   holdStarted: () => void;
+  /** 10 s before the end of a hold: the voice says so. */
+  holdCue: (left: number) => void;
   /** A held set is over: logs the seconds held and validates it. The bell when the target was reached. */
   finishHold: (exerciseId: string, setIndex: number, seconds: number, reached: boolean) => void;
 
@@ -432,6 +434,10 @@ export const useSessionStore = create<SessionStore>()(
         holdStarted: () => {
           Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy).catch(() => null);
           if (settings().voice) speak(t('domain.voice.holdGo'));
+        },
+
+        holdCue: (left) => {
+          if (settings().voice) speak(t('domain.voice.holdLast', { s: left }));
         },
 
         finishHold: (exerciseId, setIndex, seconds, reached) => {

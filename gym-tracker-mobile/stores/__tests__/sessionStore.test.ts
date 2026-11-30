@@ -482,6 +482,15 @@ describe('held sets', () => {
     expect(Speech.speak).toHaveBeenCalledWith("C'est parti.", expect.anything());
   });
 
+  it('says the last 10 seconds, only with the voice on', () => {
+    store().holdCue(10);
+    expect(Speech.speak).toHaveBeenCalledWith('Encore 10 secondes.', expect.anything());
+    jest.mocked(Speech.speak).mockClear();
+    useSettingsStore.setState({ settings: { ...useSettingsStore.getState().settings, voice: false } });
+    store().holdCue(10);
+    expect(Speech.speak).not.toHaveBeenCalled();
+  });
+
   it('logs the seconds held, rings when the target is reached, then rests', () => {
     store().finishHold('plank', 0, 60, true);
     expect(session().exercises[0]!.sets[0]).toMatchObject({ reps: 60, completed: true });
