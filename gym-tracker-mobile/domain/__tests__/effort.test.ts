@@ -1,5 +1,5 @@
 import { describe, expect, it } from '@jest/globals';
-import { EFFORT_RPE, EFFORTS, effortOf, RPE_STEPS } from '@/domain/effort';
+import { EFFORT_RPE, EFFORTS, effortOf, lastRpe, RPE_STEPS } from '@/domain/effort';
 
 describe('precise RPE', () => {
   it('goes from 6 to 10 by half points, read back as the three efforts', () => {
@@ -32,5 +32,18 @@ describe('effortOf', () => {
 
   it('reads back every effort it stores', () => {
     for (const effort of EFFORTS) expect(effortOf(EFFORT_RPE[effort])).toBe(effort);
+  });
+});
+
+describe('lastRpe', () => {
+  const done = (rpe: number) => ({ completed: true, rpe, setType: 'normal' as const });
+  const todo = { completed: false, setType: 'normal' as const };
+  const warmup = { completed: true, rpe: 8, setType: 'warmup' as const };
+
+  it('is the last set done and rated, warm-ups left out', () => {
+    expect(lastRpe([done(6), done(8), todo])).toBe(8);
+    expect(lastRpe([done(6), { completed: true, setType: 'normal' }])).toBe(6);
+    expect(lastRpe([warmup, todo])).toBeUndefined();
+    expect(lastRpe([])).toBeUndefined();
   });
 });

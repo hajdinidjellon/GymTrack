@@ -4,6 +4,7 @@
  */
 
 import { t } from '@/i18n';
+import type { WorkoutSet } from '@/types';
 
 export type Effort = 'easy' | 'good' | 'max';
 
@@ -33,4 +34,13 @@ export function effortOf(rpe: number | undefined): Effort | undefined {
   if (rpe <= 7) return 'easy';
   if (rpe < 10) return 'good';
   return 'max';
+}
+
+/** The RPE of the last set done and rated on this exercise, warm-ups left out: shown next to its name. */
+export function lastRpe(sets: readonly Pick<WorkoutSet, 'completed' | 'rpe' | 'setType'>[]): number | undefined {
+  for (let i = sets.length - 1; i >= 0; i--) {
+    const set = sets[i]!;
+    if (set.completed && set.rpe != null && set.setType !== 'warmup') return set.rpe;
+  }
+  return undefined;
 }

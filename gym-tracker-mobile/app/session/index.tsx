@@ -6,6 +6,8 @@ import { colors, space } from '@/constants/theme';
 import { useLocale } from '@/hooks/useLocale';
 import { useVoiceCommands } from '@/hooks/useVoiceCommands';
 import { dayName, exerciseName, listOf, t } from '@/i18n';
+import { EFFORT_LABELS, effortOf, lastRpe } from '@/domain/effort';
+import { formatKg } from '@/domain/plates';
 import { isRateable } from '@/domain/session';
 import { findCurrent } from '@/domain/sessionCursor';
 import { setNumber, workingCount } from '@/domain/warmup';
@@ -24,6 +26,8 @@ import { videoFor } from '@/components/exercise/ExerciseVideo';
 import { AddExercise } from '@/components/session/AddExercise';
 import { SessionDone } from '@/components/session/SessionDone';
 import { ActionSheet } from '@/components/ui/ActionSheet';
+import { Chip } from '@/components/ui/Chip';
+import { useSettingsStore } from '@/stores/settingsStore';
 
 // Pendant qu'on quitte l'écran, la séance est déjà vidée : on ne redirige pas une deuxième fois
 let leaving = false;
@@ -67,6 +71,7 @@ export default function SessionScreen() {
   useLocale();
   const session = useSessionStore((s) => s.activeSession);
   const insets = useSafeAreaInsets();
+  const preciseRpe = useSettingsStore((s) => s.settings.preciseRpe);
   const listening = useVoiceCommands(!!session);
   const cursor = session ? findCurrent(session.exercises) : null;
   const done = !!session && !cursor;
@@ -116,6 +121,10 @@ export default function SessionScreen() {
       )
     : null;
   const lastDone = doneExercise ? setNumber(doneExercise.sets, last.setIndex) : null;
+  // How the last set of this exercise felt, next to its name
+  const rpe = lastRpe(exercise.sets);
+  const felt =
+    rpe == null ? null : preciseRpe ? t('session.effort.rpe', { rpe: formatKg(rpe) }) : EFFORT_LABELS[effortOf(rpe)!];
   // "Tout comme prévu" validated several sets at once: the undo says so, and undoes them all
   const batch = last?.batch && last.batch.length > 1 ? last.batch.length : 0;
 
@@ -184,6 +193,11 @@ export default function SessionScreen() {
                     })
                   : t(resting ? 'session.logger.nextSetOf' : 'session.logger.setOf', { n: now.n, total: now.total })}
             </Text>
+            {felt ? (
+              <View accessible accessibilityLabel={t('session.logger.feltA11y', { effort: felt })}>
+                <Chip label={felt} tone="sun" />
+              </View>
+            ) : null}
           </View>
           {partners ? (
             <Text size={14} weight="bold" color={colors.inkMuted}>
