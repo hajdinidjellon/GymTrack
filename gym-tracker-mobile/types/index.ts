@@ -245,6 +245,8 @@ export interface AppSettings {
   programName: string | null;
   /** The user's own name for a catalog exercise ("Développé couché" → "DC lourd"), shown everywhere. */
   exerciseNicknames: Record<string, string>;
+  /** The user's own name for a program day ("Push" → "Push lourd"), shown everywhere. Keyed by the stored name. */
+  dayNicknames: Record<string, string>;
 }
 
 // ============================================================

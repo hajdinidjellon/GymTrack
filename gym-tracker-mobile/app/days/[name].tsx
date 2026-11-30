@@ -17,7 +17,8 @@ import { Text } from '@/components/ui/Text';
 import { DayExercisesEditor } from '@/components/program/DayExercisesEditor';
 import { DayNameForm } from '@/components/program/DayNameForm';
 import { checkDayName } from '@/domain/ownDays';
-import { dayName, exerciseName, t } from '@/i18n';
+import { catalogDayName, dayName, exerciseName, t } from '@/i18n';
+import { withDayNickname } from '@/domain/nicknames';
 import { useLocale } from '@/hooks/useLocale';
 import type { SplitId, UserProfile } from '@/types';
 
@@ -29,6 +30,7 @@ export default function DayScreen() {
   const customDays = useSettingsStore((s) => s.settings.customDays);
   const own = useSettingsStore((s) => s.settings.customExercises);
   const ownDays = useSettingsStore((s) => s.settings.ownDays);
+  const dayNicknames = useSettingsStore((s) => s.settings.dayNicknames);
   const supersets = useSettingsStore((s) => s.settings.supersets);
   const toggleSuperset = useSettingsStore((s) => s.toggleSuperset);
   const [dragging, setDragging] = useState(false);
@@ -61,7 +63,37 @@ export default function DayScreen() {
         title={dayName(day.name)}
         subtitle={t('program.day.subtitle')}
       />
-      {day.own && renaming ? (
+      {!day.own && renaming ? (
+        <View style={{ marginBottom: space.md }}>
+          <DayNameForm
+            initial={dayName(day.name)}
+            submitLabel={t('program.create.save')}
+            hint={t('program.days.nicknameHint')}
+            onCancel={() => setRenaming(false)}
+            onSubmit={(typed) => {
+              const others = choosableDays(profile.program.split, customDays, own, ownDays).map((d) => d.name);
+              const next = withDayNickname(dayNicknames, day.name, typed, others);
+              if ('error' in next) return next.error;
+              useSettingsStore.getState().updateSettings({ dayNicknames: next.nicknames });
+              setRenaming(false);
+              return null;
+            }}
+          />
+        </View>
+      ) : !day.own ? (
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', columnGap: space.lg, marginBottom: space.md }}>
+          <Link label={t('program.days.rename')} onPress={() => setRenaming(true)} />
+          {dayNicknames[day.name] ? (
+            <Link
+              label={t('program.days.nicknameReset', { name: catalogDayName(day.name) })}
+              onPress={() => {
+                const { [day.name]: _gone, ...others } = dayNicknames;
+                useSettingsStore.getState().updateSettings({ dayNicknames: others });
+              }}
+            />
+          ) : null}
+        </View>
+      ) : day.own && renaming ? (
         <View style={{ marginBottom: space.md }}>
           <DayNameForm
             initial={day.name}

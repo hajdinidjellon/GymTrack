@@ -112,7 +112,19 @@ export function setExerciseNicknames(names: Record<string, string>): void {
   nicknames = names;
 }
 
-/** The name of a program day ("Haut", "Push"), stored in French like the exercises. */
+/** The name of a program day ("Haut", "Push"), stored in French like the exercises; the user's own name first. */
 export function dayName(name: string): string {
+  return dayNicknames[name] ?? catalogDayName(name);
+}
+
+/** The day's own name in the current language, whatever the user calls it. */
+export function catalogDayName(name: string): string {
   return current === 'fr' ? name : (DAY_NAMES_EN[name] ?? name);
+}
+
+// The user's own names for program days (`settings.dayNicknames`), in every language
+let dayNicknames: Record<string, string> = {};
+
+export function setDayNicknames(names: Record<string, string>): void {
+  dayNicknames = names;
 }

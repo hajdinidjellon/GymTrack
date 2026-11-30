@@ -336,6 +336,7 @@ export const domain = {
 
   nicknames: {
     taken: 'Un autre exercice s’appelle déjà comme ça.',
+    dayTaken: 'Une autre séance s’appelle déjà comme ça.',
   },
 
   customProgram: {

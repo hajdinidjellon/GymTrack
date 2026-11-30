@@ -7,13 +7,13 @@ import {
   draftProblem,
   type CustomProgramDraft,
 } from '@/domain/customProgram';
-import { withNickname } from '@/domain/nicknames';
+import { withDayNickname, withNickname } from '@/domain/nicknames';
 import { answersSessionNames, answersWeek, DEFAULT_ANSWERS } from '@/domain/onboarding';
 import { programDays, programTitle, searchExercises } from '@/domain/programs';
 import { DEFAULT_SETTINGS } from '@/domain/settings';
 import { nextDay } from '@/domain/sessionBuilder';
 import { suggestedSplit } from '@/domain/programSwitch';
-import { exerciseName, setExerciseNicknames } from '@/i18n';
+import { dayName, exerciseName, setDayNicknames, setExerciseNicknames, setLocale } from '@/i18n';
 import type { AppSettings, Workout } from '@/types';
 
 const base: AppSettings = { ...DEFAULT_SETTINGS };
@@ -166,5 +166,41 @@ describe('the user’s own name for an exercise', () => {
 
   it('is refused when another exercise already has that name', () => {
     expect(withNickname(settings, 'Développé couché', 'squat')).toEqual({ error: expect.any(String) });
+  });
+});
+
+describe('the user’s own name for a program day', () => {
+  const days = ['Push', 'Pull', 'Legs'];
+
+  it('is shown everywhere, in every language', () => {
+    const next = withDayNickname({}, 'Push', '  Push   lourd ', days);
+    expect(next).toEqual({ nicknames: { Push: 'Push lourd' } });
+    setDayNicknames({ Push: 'Push lourd' });
+    try {
+      expect(dayName('Push')).toBe('Push lourd');
+      setLocale('en');
+      expect(dayName('Push')).toBe('Push lourd');
+      expect(dayName('Haut')).toBe('Upper');
+    } finally {
+      setLocale('fr');
+      setDayNicknames({});
+    }
+  });
+
+  it('goes back to the day’s own name when emptied or typed again', () => {
+    expect(withDayNickname({ Push: 'Push lourd' }, 'Push', '', days)).toEqual({ nicknames: {} });
+    expect(withDayNickname({ Push: 'Push lourd', Pull: 'Dos' }, 'Push', 'push', days)).toEqual({
+      nicknames: { Pull: 'Dos' },
+    });
+  });
+
+  it('refuses the name another day already shows', () => {
+    expect(withDayNickname({}, 'Push', 'pull', days)).toEqual({ error: 'Une autre séance s’appelle déjà comme ça.' });
+    setDayNicknames({ Legs: 'Jambes' });
+    try {
+      expect(withDayNickname({ Legs: 'Jambes' }, 'Push', 'Jambes', days)).toHaveProperty('error');
+    } finally {
+      setDayNicknames({});
+    }
   });
 });

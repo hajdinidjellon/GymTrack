@@ -90,6 +90,8 @@ export const program: Dictionary['program'] = {
     namePlaceholder: 'E.g. Shoulders, Upper B…',
     nameA11y: 'Session name',
     rename: 'Rename',
+    nicknameHint: 'Shown everywhere, the voice included. History and progression stay the same.',
+    nicknameReset: 'Back to “{name}”',
     remove: 'Delete the session',
     removeTitle: 'Delete “{name}”?',
     removeText: 'It leaves your program. The sessions already done stay in your history.',

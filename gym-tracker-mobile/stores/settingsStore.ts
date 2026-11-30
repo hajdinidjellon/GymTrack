@@ -12,7 +12,7 @@ import { keptLinks } from '@/domain/sessionBuilder';
 import { renameInSchedule } from '@/domain/schedule';
 import { parseSettingsPatch, SETTINGS_LIMITS } from '@/domain/schemas';
 import { DEFAULT_SETTINGS, hasOwnSettings, syncedSettingsChanged } from '@/domain/settings';
-import { resolveLocale, setExerciseNicknames, setLocale } from '@/i18n';
+import { resolveLocale, setDayNicknames, setExerciseNicknames, setLocale } from '@/i18n';
 import { deviceLocaleTag } from '@/services/locale';
 import { logger } from '@/services/logger';
 import { readSettingsMeta, readSettingsRaw, writeSettings, writeSettingsMeta } from '@/services/settingsStorage';
@@ -85,6 +85,7 @@ async function resumeSettingsSync(settings: AppSettings): Promise<void> {
 function applyLanguage(settings: AppSettings): void {
   setLocale(resolveLocale(settings.language, deviceLocaleTag()));
   setExerciseNicknames(settings.exerciseNicknames);
+  setDayNicknames(settings.dayNicknames);
 }
 
 interface SettingsStore {
