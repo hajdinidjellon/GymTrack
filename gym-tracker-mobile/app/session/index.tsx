@@ -23,6 +23,7 @@ import { DemoThumb } from '@/components/exercise/DemoThumb';
 import { videoFor } from '@/components/exercise/ExerciseVideo';
 import { AddExercise } from '@/components/session/AddExercise';
 import { SessionDone } from '@/components/session/SessionDone';
+import { SessionClock } from '@/components/session/SessionClock';
 import { ActionSheet } from '@/components/ui/ActionSheet';
 
 // Pendant qu'on quitte l'écran, la séance est déjà vidée : on ne redirige pas une deuxième fois
@@ -140,6 +141,7 @@ export default function SessionScreen() {
             {t('session.logger.exerciseOf', { n: exerciseIndex + 1, total: session.exercises.length })}
           </Text>
         </Text>
+        <SessionClock startedAt={session.startedAt} />
         <Pressable onPress={() => setFinishLeft(left)} accessibilityRole="button" hitSlop={12}>
           <Text size={16} weight="black" style={{ textDecorationLine: 'underline' }}>
             {t('session.logger.finish')}

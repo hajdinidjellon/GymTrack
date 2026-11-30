@@ -63,7 +63,10 @@ export function parseAmount(text: string, integer = false): number | null {
 /** "1:30" for a timer. */
 export function formatClock(seconds: number): string {
   const s = Math.max(0, Math.round(seconds));
-  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  const pad = (n: number) => String(n).padStart(2, '0');
+  // Une séance passe l'heure : 1:05:00, pas 65:00
+  if (s >= 3600) return `${Math.floor(s / 3600)}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}`;
+  return `${Math.floor(s / 60)}:${pad(s % 60)}`;
 }
 
 /** "45 s", "2 min", "2 min 30" for a rest. */
