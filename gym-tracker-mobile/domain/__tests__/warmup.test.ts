@@ -1,5 +1,6 @@
 import { describe, expect, it } from '@jest/globals';
 import {
+  addWarmup,
   isWarmup,
   roundWarmupLoad,
   setNumber,
@@ -178,6 +179,66 @@ describe('withWarmups', () => {
     expect(off!.sets.filter(isWarmup)).toEqual([]);
     const [own] = withWarmups([warm!], { ...settings, warmupOverrides: { 'Développé couché': false } });
     expect(own!.sets.filter(isWarmup)).toEqual([]);
+  });
+});
+
+describe('withWarmups and the muscles worked before', () => {
+  const ohp = () =>
+    active('Développé militaire', [{ weight: 50, reps: 8 }], { muscleGroups: ['shoulders', 'triceps'] });
+  const benchHelpers = () =>
+    active('Développé couché', [{ weight: 100, reps: 8 }], { muscleGroups: ['chest', 'triceps', 'shoulders'] });
+
+  it('ramps a muscle that was only a helper before: the shoulders after the bench press', () => {
+    const [, o] = withWarmups([benchHelpers(), ohp()], settings);
+    expect(o!.sets.filter(isWarmup).length).toBeGreaterThan(1);
+  });
+
+  it('gives one closer set when the same main muscle was worked before', () => {
+    const [, second] = withWarmups([benchHelpers(), bench(80)], settings);
+    expect(loads(second!.sets.filter(isWarmup))).toEqual([[55, 3]]);
+  });
+});
+
+describe('addWarmup', () => {
+  it('adds a light one first when there is none, rounded to the plates', () => {
+    const added = addWarmup(bench(100), gym);
+    expect(added.keepWarmups).toBe(true);
+    expect(loads(added.sets)).toEqual([
+      [50, 8],
+      [100, 8],
+      [100, 8],
+    ]);
+    expect(added.sets[0]).toMatchObject({ setType: 'warmup', completed: false, restTime: 90 });
+  });
+
+  it('adds a closer one between the last warm-up and the working weight', () => {
+    const [warm] = withWarmups([bench(100)], settings);
+    const added = addWarmup(warm!, gym);
+    const warmups = loads(added.sets.filter(isWarmup));
+    expect(warmups).toHaveLength(5);
+    expect(warmups[4]).toEqual([90, 2]);
+    expect(workingCount(added.sets)).toBe(2);
+  });
+
+  it('never goes heavier than the working weight, nor lighter than the warm-up before', () => {
+    const light = addWarmup(bench(20), gym);
+    expect(light.sets[0]!.weight).toBe(20);
+    const again = addWarmup(addWarmup(bench(22.5), gym), gym);
+    expect(again.sets.filter(isWarmup).map((s) => s.weight)).toEqual([20, 20]);
+  });
+
+  it('adds nothing once the first working set is done', () => {
+    const started = bench(100);
+    started.sets[0] = { ...started.sets[0]!, completed: true };
+    expect(addWarmup(started, gym)).toBe(started);
+  });
+
+  it('works on bodyweight work too, with no weight', () => {
+    const dips = active('Dips', [{ weight: 0, reps: 10 }], { equipment: 'bodyweight' });
+    expect(loads(addWarmup(dips, gym).sets)).toEqual([
+      [0, 8],
+      [0, 10],
+    ]);
   });
 });
 

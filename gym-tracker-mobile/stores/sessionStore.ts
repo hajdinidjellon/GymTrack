@@ -93,6 +93,8 @@ interface SessionStore {
   doLater: (exerciseId: string) => void;
   /** Drops the warm-ups left on this exercise. */
   skipWarmups: (exerciseId: string) => void;
+  /** "+ Échauffement": one more warm-up before the working sets. */
+  addWarmup: (exerciseId: string) => void;
   /** A lighter set right after this one, no rest in between. */
   addDropSet: (exerciseId: string, setIndex: number) => void;
   /** "Jusqu'à l'échec" on a working set, or back to normal. */
@@ -478,6 +480,11 @@ export const useSessionStore = create<SessionStore>()(
               if (session.restEndsAt != null) get().stopRestTimer();
               return;
           }
+        },
+
+        addWarmup: (exerciseId) => {
+          apply((s) => Session.addWarmup(s, exerciseId, settings()));
+          Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => null);
         },
 
         skipWarmups: (exerciseId) => {

@@ -129,6 +129,28 @@ describe('SetView', () => {
   });
 });
 
+describe('SetView adding a warm-up', () => {
+  it('adds one before the working sets, warm-ups off or not, until the first working set is done', async () => {
+    await renderCurrentSet();
+    await fireEvent.press(
+      screen.getByRole('button', { name: 'Ajouter une série d’échauffement avant les séries de travail' }),
+    );
+    expect(sets().map((s) => [s.setType, s.weight, s.reps])).toEqual([
+      ['warmup', 30, 8],
+      ['normal', 62.5, 10],
+      ['normal', 62.5, 10],
+    ]);
+    // The warm-up is done, then the first working set: no more warm-up to add
+    await act(async () => {
+      useSessionStore.getState().completeSet('bench', 0);
+      useSessionStore.getState().stopRestTimer();
+      useSessionStore.getState().completeSet('bench', 1);
+    });
+    await renderCurrentSet();
+    expect(screen.queryByRole('button', { name: /échauffement avant/ })).toBeNull();
+  });
+});
+
 describe('SetView with warm-ups', () => {
   beforeEach(() => {
     useSettingsStore.setState({ settings: { ...DEFAULT_SETTINGS } });
