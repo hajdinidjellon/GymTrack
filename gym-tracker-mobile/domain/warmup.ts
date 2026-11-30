@@ -4,7 +4,8 @@
  * Ramp on the first working weight (not the 1RM), the way coaches do it:
  * empty bar, then about 40 / 60 / 80 %, fewer reps as it gets heavier.
  * Only the first exercise of a muscle gets the full ramp; a muscle already
- * worked earlier in the session gets one set, or none on isolation work.
+ * the main one of an exercise earlier in the session gets one set, or none on
+ * isolation work. Worked as a helper (the triceps on the bench) does not count.
  * Every load is rounded down to what the gym's plates (or the dumbbell /
  * stack step) can make. Warm-ups never count: workingSets() drops them.
  */
@@ -108,10 +109,13 @@ const sameLoads = (a: WorkoutSet[], b: WorkoutSet[]) =>
   a.length === b.length &&
   a.every((s, i) => s.weight === b[i]!.weight && s.reps === b[i]!.reps && s.restTime === b[i]!.restTime);
 
-/** Its main muscle was worked by an exercise before it. */
+/**
+ * Its main muscle was the main one of an exercise before it. The shoulders
+ * after the bench press, the triceps after dips: still cold, a full warm-up.
+ */
 function isWarm(exercises: ActiveExercise[], index: number): boolean {
   const main = exercises[index]?.muscleGroups[0];
-  return !!main && exercises.slice(0, index).some((e) => e.muscleGroups.includes(main));
+  return !!main && exercises.slice(0, index).some((e) => e.muscleGroups[0] === main);
 }
 
 /**
@@ -129,6 +133,38 @@ export function withWarmups(exercises: ActiveExercise[], settings: WarmupSetting
     if (sameLoads(warmups, exercise.sets.filter(isWarmup))) return exercise;
     return { ...exercise, sets: [...warmups, ...working] };
   });
+}
+
+/** Reps of a warm-up added by hand: a first light one, or a closer one after another. */
+const ADDED_FIRST_REPS = 8;
+const ADDED_CLOSER_REPS = 3;
+
+/**
+ * "+ Échauffement": one more warm-up, right before the working sets. Halfway
+ * between the last warm-up and the working weight (half of it when there is
+ * none), rounded down to what the gym can make. Kept as is afterwards.
+ */
+export function addWarmup(exercise: ActiveExercise, gym: Gym): ActiveExercise {
+  const at = exercise.sets.findIndex((s) => !isWarmup(s));
+  const first = exercise.sets[at];
+  if (!first || first.completed) return exercise;
+  const previous = exercise.sets.slice(0, at).filter(isWarmup).at(-1);
+  const working = first.weight;
+  const loading = loadingOf(exercise);
+  const step = exercise.rule?.increment ?? 2.5;
+  const raw = previous ? (previous.weight + working) / 2 : working / 2;
+  const rounded = working > 0 ? roundWarmupLoad(loading, raw, gym, step) : 0;
+  // Never lighter than the warm-up before it, never as heavy as the working weight
+  const weight = Math.max(previous?.weight ?? 0, Math.min(rounded, working));
+  const set: WorkoutSet = {
+    weight,
+    reps: previous ? Math.min(previous.reps, ADDED_CLOSER_REPS) : ADDED_FIRST_REPS,
+    setType: 'warmup',
+    restTime: Math.min(WARMUP_REST, first.restTime ?? WARMUP_REST),
+    completed: false,
+  };
+  const sets = [...exercise.sets.slice(0, at), set, ...exercise.sets.slice(at)];
+  return { ...exercise, keepWarmups: true, sets };
 }
 
 /** "Passer l'échauffement": the warm-ups left go, and stay gone for this session. */

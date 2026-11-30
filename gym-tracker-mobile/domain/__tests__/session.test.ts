@@ -1,5 +1,6 @@
 import { describe, expect, it } from '@jest/globals';
 import * as Session from '@/domain/session';
+import { WORKOUT_LIMITS } from '@/domain/limits';
 import { formatKg } from '@/domain/plates';
 import { findCurrent } from '@/domain/sessionCursor';
 import { active, session } from './fixtures';
@@ -410,6 +411,22 @@ describe('warm-ups in the session', () => {
       ]),
       gym,
     );
+
+  it('adds a warm-up by hand until the first working set is done, and says when it can', () => {
+    const s = Session.addWarmup(warmed(), 'bench', gym);
+    const bench = s.exercises[0]!;
+    expect(bench.sets.filter((x) => x.setType === 'warmup')).toHaveLength(5);
+    expect(Session.canAddWarmup(bench)).toBe(true);
+    const working = bench.sets.findIndex((x) => x.setType !== 'warmup');
+    const started = Session.completeSet(s, 'bench', working);
+    expect(Session.canAddWarmup(started.exercises[0]!)).toBe(false);
+    expect(Session.canAddWarmup({ ...bench, timed: true })).toBe(false);
+    expect(Session.canAddWarmup({ ...bench, needsWeight: true })).toBe(false);
+    const full = { ...bench, sets: Array.from({ length: WORKOUT_LIMITS.sets }, () => bench.sets[working]!) };
+    expect(Session.canAddWarmup(full)).toBe(false);
+    const fullSession = { ...s, exercises: [full] };
+    expect(Session.addWarmup(fullSession, 'bench', gym).exercises[0]).toBe(full);
+  });
 
   it('puts the warm-ups first, and gives back the same session when nothing changes', () => {
     const s = warmed();

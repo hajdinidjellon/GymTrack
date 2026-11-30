@@ -293,6 +293,8 @@ export const session: Dictionary['session'] = {
     missed: 'Missed the set? Log the reps you did',
     addSetA11y: 'Add a set',
     addSet: '+ Add a set',
+    addWarmupA11y: 'Add a warm-up set before the working sets',
+    addWarmup: '+ Warm-up',
     swipeHint: 'Tap ⋯ on a set to delete it or add a drop set',
     allAsPlanned: { one: 'All as planned · {count} set', other: 'All as planned · {count} sets' },
     validateA11y: 'Log the set',

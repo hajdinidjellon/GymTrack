@@ -295,6 +295,8 @@ export const session = {
     missed: 'Série ratée ? Note les reps faites',
     addSetA11y: 'Ajouter une série',
     addSet: '+ Ajouter une série',
+    addWarmupA11y: 'Ajouter une série d’échauffement avant les séries de travail',
+    addWarmup: '+ Échauffement',
     swipeHint: 'Touche ⋯ sur une série pour la supprimer ou ajouter une dégressive',
     allAsPlanned: { one: 'Tout comme prévu · {count} série', other: 'Tout comme prévu · {count} séries' },
     validateA11y: 'Valider la série',

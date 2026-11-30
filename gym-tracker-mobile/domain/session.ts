@@ -7,9 +7,17 @@
 import { clampAmount, fitWorkout, WORKOUT_LIMITS } from '@/domain/limits';
 import { moveItem } from '@/domain/reorder';
 import { EFFORT_RPE, effortOf, type Effort } from '@/domain/effort';
+import type { Gym } from '@/domain/plates';
 import { withRestTaken } from '@/domain/rest';
 import { findCurrent } from '@/domain/sessionCursor';
-import { isExtra, isWarmup, skipWarmups as withoutWarmups, withWarmups, type WarmupSettings } from '@/domain/warmup';
+import {
+  addWarmup as withOneMoreWarmup,
+  isExtra,
+  isWarmup,
+  skipWarmups as withoutWarmups,
+  withWarmups,
+  type WarmupSettings,
+} from '@/domain/warmup';
 import { exerciseName, t } from '@/i18n';
 import type { ActiveExercise, ActiveSession, Workout, WorkoutSet } from '@/types';
 
@@ -302,6 +310,20 @@ export function restAfterSet(
 ): number {
   if (supersetHandoff(session, exerciseId)) return 0;
   return planned ?? defaultRest;
+}
+
+/** "+ Échauffement": one more warm-up before the working sets, until the first of them is done. */
+export function addWarmup(session: ActiveSession, exerciseId: string, gym: Gym): ActiveSession {
+  return mapExercise(session, exerciseId, (e) =>
+    e.sets.length >= WORKOUT_LIMITS.sets ? e : withOneMoreWarmup(e, gym),
+  );
+}
+
+/** A warm-up can still be added: no working set done yet, and something to warm up with. */
+export function canAddWarmup(exercise: ActiveExercise): boolean {
+  if (exercise.timed || exercise.needsWeight || exercise.sets.length >= WORKOUT_LIMITS.sets) return false;
+  const first = exercise.sets.find((s) => !isWarmup(s));
+  return !!first && !first.completed;
 }
 
 /** "Passer l'échauffement": the warm-ups left on this exercise go. */

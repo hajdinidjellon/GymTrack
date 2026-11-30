@@ -82,7 +82,7 @@ A layer never imports a layer above it. Always import with `@/`.
 - `exportCsv.ts` — every set as CSV for the share sheet.
 - `loading.ts` — what the weight counts: the whole bar, each side of a plate-loaded machine (chest press, leg press…), each dumbbell, or the stack; the plates for one side.
 - `notes.ts` — the per-exercise note ("siège cran 4"), one clean line.
-- `warmup.ts` — warm-up sets before the working sets: empty bar then ~40/60/80 % of the first working weight, rounded to the gym's plates; one closer set on a muscle already warm, none on timed or bodyweight work. `setNumber` numbers warm-ups, drop sets and working sets apart. Warm-ups never count (`workingSets`).
+- `warmup.ts` — warm-up sets before the working sets: empty bar then ~40/60/80 % of the first working weight, rounded to the gym's plates; one closer set on a muscle already warm (the main muscle of an exercise before it; a helper muscle does not count), none on timed or bodyweight work. « + Échauffement » under the sets table adds one by hand (`addWarmup`: halfway to the working weight), until the first working set is done. `setNumber` numbers warm-ups, drop sets and working sets apart. Warm-ups never count (`workingSets`).
 - `hold.ts` — the timer of a held set (plank…): 3 s countdown, then the hold. Timed exercises (`timed`) count seconds in `reps`, progress by `rule.repStep` (5 s).
 - `strength.ts` — estimated 1RM (Epley, ≤ 12 reps) and records per number of reps, for the exercise page.
 - `backup.ts` — the backup file (JSON, validated on restore), merging sessions by id.

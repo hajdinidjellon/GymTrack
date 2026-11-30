@@ -5,6 +5,7 @@ import { loadingOf } from '@/domain/loading';
 import { formatKg } from '@/domain/plates';
 import type { Cursor } from '@/domain/sessionCursor';
 import { isWarmup, setNumber, workingCount } from '@/domain/warmup';
+import { canAddWarmup } from '@/domain/session';
 import { useSessionStore } from '@/stores/sessionStore';
 import { useWorkoutStore } from '@/stores/workoutStore';
 import { Text } from '@/components/ui/Text';
@@ -36,6 +37,7 @@ export function SetView({ cursor, footer }: Props) {
   const completeRemaining = useSessionStore((s) => s.completeRemaining);
   const updateSet = useSessionStore((s) => s.updateSet);
   const addSet = useSessionStore((s) => s.addSet);
+  const addWarmup = useSessionStore((s) => s.addWarmup);
   const removeSet = useSessionStore((s) => s.removeSet);
   const skipWarmups = useSessionStore((s) => s.skipWarmups);
   const addDropSet = useSessionStore((s) => s.addDropSet);
@@ -213,25 +215,21 @@ export function SetView({ cursor, footer }: Props) {
             onMenu={(index, deletable) => setMenu({ index, deletable })}
             onEdit={setEditing}
           />
-          <Pressable
-            onPress={() => addSet(exercise.id)}
-            accessibilityRole="button"
-            accessibilityLabel={t('session.setView.addSetA11y')}
-            style={({ pressed }) => ({
-              marginTop: 8,
-              minHeight: 48,
-              borderRadius: radius.row,
-              borderWidth: border.base,
-              borderStyle: 'dashed',
-              borderColor: pressed ? colors.outlineStrong : colors.outlineSoft,
-              alignItems: 'center',
-              justifyContent: 'center',
-            })}
-          >
-            <Text size={15} weight="bold" color={colors.inkMuted}>
-              {t('session.setView.addSet')}
-            </Text>
-          </Pressable>
+          {/* Side by side: a warm-up only until the first working set is done */}
+          <View style={{ flexDirection: 'row', gap: 8, marginTop: 8 }}>
+            {canAddWarmup(exercise) ? (
+              <AddButton
+                label={t('session.setView.addWarmup')}
+                a11y={t('session.setView.addWarmupA11y')}
+                onPress={() => addWarmup(exercise.id)}
+              />
+            ) : null}
+            <AddButton
+              label={t('session.setView.addSet')}
+              a11y={t('session.setView.addSetA11y')}
+              onPress={() => addSet(exercise.id)}
+            />
+          </View>
           {exercise.sets.length > 1 && firstSessions ? (
             <Text size={13} color={colors.inkFaint} align="center" style={{ marginTop: 6 }}>
               {t('session.setView.swipeHint')}
@@ -317,5 +315,31 @@ export function SetView({ cursor, footer }: Props) {
         }}
       />
     </View>
+  );
+}
+
+/** A dashed "+" under the sets table: one more set, or one more warm-up. */
+function AddButton({ label, a11y, onPress }: { label: string; a11y: string; onPress: () => void }) {
+  return (
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={a11y}
+      style={({ pressed }) => ({
+        flex: 1,
+        minHeight: 48,
+        paddingHorizontal: 8,
+        borderRadius: radius.row,
+        borderWidth: border.base,
+        borderStyle: 'dashed',
+        borderColor: pressed ? colors.outlineStrong : colors.outlineSoft,
+        alignItems: 'center',
+        justifyContent: 'center',
+      })}
+    >
+      <Text size={15} weight="bold" color={colors.inkMuted} numberOfLines={1} adjustsFontSizeToFit>
+        {label}
+      </Text>
+    </Pressable>
   );
 }
