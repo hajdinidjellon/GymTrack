@@ -40,6 +40,7 @@ export const domain = {
   load: {
     kgTimes: '{kg} kg × {reps}',
     kgSuffixTimes: '{kg} kg {suffix} × {reps}',
+    kgSuffixTimesSeconds: '{kg} kg {suffix} × {reps} s',
     reps: 'Poids du corps × {reps}',
     bodyweight: 'Poids du corps',
     assist: 'Aide : {kg} kg',
@@ -361,6 +362,7 @@ export const domain = {
     note: 'Note : {note}.',
     restOver: "C'est reparti. {set}",
     holdGo: "C'est parti.",
+    holdLast: 'Encore {s} secondes.',
   },
 
   alarm: {

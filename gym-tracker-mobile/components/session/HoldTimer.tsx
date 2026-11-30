@@ -18,7 +18,13 @@ export function HoldTimer({ cursor }: { cursor: Cursor }) {
   const holdStarted = useSessionStore((s) => s.holdStarted);
   const finishHold = useSessionStore((s) => s.finishHold);
   const completeSet = useSessionStore((s) => s.completeSet);
-  const hold = useHold(set.reps, holdStarted, (held, reached) => finishHold(exercise.id, setIndex, held, reached));
+  const holdCue = useSessionStore((s) => s.holdCue);
+  const hold = useHold(
+    set.reps,
+    holdStarted,
+    (held, reached) => finishHold(exercise.id, setIndex, held, reached),
+    holdCue,
+  );
   const { state } = hold;
 
   if (!state || state.phase === 'done') {

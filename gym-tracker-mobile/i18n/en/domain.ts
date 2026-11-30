@@ -41,6 +41,7 @@ export const domain: Dictionary['domain'] = {
   load: {
     kgTimes: '{kg} kg × {reps}',
     kgSuffixTimes: '{kg} kg {suffix} × {reps}',
+    kgSuffixTimesSeconds: '{kg} kg {suffix} × {reps} s',
     reps: 'Bodyweight × {reps}',
     bodyweight: 'Bodyweight',
     assist: 'Assist: {kg} kg',
@@ -360,6 +361,7 @@ export const domain: Dictionary['domain'] = {
     note: 'Note: {note}.',
     restOver: "Let's go. {set}",
     holdGo: "Let's go.",
+    holdLast: '{s} seconds left.',
   },
 
   alarm: {

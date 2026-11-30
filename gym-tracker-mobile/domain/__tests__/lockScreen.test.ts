@@ -99,6 +99,13 @@ describe('lockScreenProps on a hold', () => {
     const plank = active('Gainage', [{ weight: 0, reps: 45 }], { equipment: 'bodyweight', timed: true });
     expect(lockScreenProps(session([plank]), gym, NOW).target).toBe('45 s');
   });
+
+  it('keeps the seconds on a weighted hold', () => {
+    const plank = active('Gainage', [{ weight: 10, reps: 30 }], { equipment: 'machine', timed: true });
+    expect(lockScreenProps(session([plank]), gym, NOW).target).toBe('10 kg × 30 s');
+    const carry = active('Farmer walk', [{ weight: 24, reps: 40 }], { equipment: 'dumbbell', timed: true });
+    expect(lockScreenProps(session([carry]), gym, NOW).target).toMatch(/^24 kg .+ × 40 s$/);
+  });
 });
 
 describe('lockScreenProps on a drop set', () => {

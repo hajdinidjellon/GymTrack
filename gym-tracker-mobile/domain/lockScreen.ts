@@ -81,8 +81,12 @@ export function lockScreenProps(session: ActiveSession, settings: Gym, now: numb
     set.weight <= 0
       ? t(exercise.timed ? 'domain.load.seconds' : 'domain.load.reps', { reps: set.reps })
       : suffix
-        ? t('domain.load.kgSuffixTimes', { kg, suffix, reps: set.reps })
-        : t('domain.load.kgTimes', { kg, reps: set.reps });
+        ? t(exercise.timed ? 'domain.load.kgSuffixTimesSeconds' : 'domain.load.kgSuffixTimes', {
+            kg,
+            suffix,
+            reps: set.reps,
+          })
+        : t(exercise.timed ? 'domain.load.kgTimesSeconds' : 'domain.load.kgTimes', { kg, reps: set.reps });
   const perSide = exercise.needsWeight ? [] : sidePlates(loading, set.weight, settings);
   const number = setNumber(exercise.sets, setIndex);
 

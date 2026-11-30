@@ -83,7 +83,7 @@ A layer never imports a layer above it. Always import with `@/`.
 - `loading.ts` — what the weight counts: the whole bar, each side of a plate-loaded machine (chest press, leg press…), each dumbbell, or the stack; the plates for one side.
 - `notes.ts` — the per-exercise note ("siège cran 4"), one clean line.
 - `warmup.ts` — warm-up sets before the working sets: empty bar then ~40/60/80 % of the first working weight, rounded to the gym's plates; one closer set on a muscle already warm, none on timed or bodyweight work. `setNumber` numbers warm-ups, drop sets and working sets apart. Warm-ups never count (`workingSets`).
-- `hold.ts` — the timer of a held set (plank…): 3 s countdown, then the hold. Timed exercises (`timed`) count seconds in `reps`, progress by `rule.repStep` (5 s).
+- `hold.ts` — the timer of a held set (plank…): 3 s countdown, then the hold. « Encore 10 secondes » on a hold of 20 s and more (`reachesCue`); the screen stays on while it runs (`useHold`, expo-keep-awake). Timed exercises (`timed`) count seconds in `reps`, progress by `rule.repStep` (5 s).
 - `strength.ts` — estimated 1RM (Epley, ≤ 12 reps) and records per number of reps, for the exercise page.
 - `backup.ts` — the backup file (JSON, validated on restore), merging sessions by id.
 - `importWorkouts.ts` — Strong and Hevy CSV exports to sessions; names matched to the catalog from the Hevy and Strong names it knows (`catalog/importNames.ts`), else only when movement and equipment agree (the word in brackets: Barbell, Cable, Smith Machine…).
