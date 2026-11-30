@@ -85,6 +85,9 @@ describe('ExercisePicker', () => {
     await fireEvent.press(screen.getByRole('tab', { name: 'Haut des pecs' }));
     await fireEvent.press(screen.getByRole('button', { name: /créer/i }));
     expect(screen.getByRole('radio', { name: 'Haut des pecs' })).toBeSelected();
+    // Two buttons only: create, or close the picker
+    expect(screen.getByRole('button', { name: 'Fermer' })).toBeOnTheScreen();
+    expect(screen.queryByRole('button', { name: 'Annuler' })).toBeNull();
     await fireEvent.changeText(screen.getByLabelText("Nom de l'exercice"), 'Incliné Panatta');
     await fireEvent.press(screen.getByRole('button', { name: "Créer l'exercice" }));
     expect(useSettingsStore.getState().settings.customExercises[0]).toMatchObject({

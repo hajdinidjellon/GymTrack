@@ -27,7 +27,6 @@ export const program: Dictionary['program'] = {
     hint: 'The equipment sets the weight step and the plates, the type of movement sets the rest time.',
     submit: 'Create the exercise',
     save: 'Save',
-    back: 'Back to the list',
     full: 'You already have {max} exercises of your own: delete one to create another.',
   },
   editor: {

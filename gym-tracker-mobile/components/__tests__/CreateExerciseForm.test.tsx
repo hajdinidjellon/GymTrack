@@ -39,6 +39,17 @@ describe('CreateExerciseForm editing an own exercise', () => {
   });
 });
 
+describe('CreateExerciseForm cancel', () => {
+  it('offers "Annuler" only where the screen asks for it', async () => {
+    const onCancel = jest.fn();
+    await render(<CreateExerciseForm editing={press} onCreated={jest.fn()} onCancel={onCancel} />);
+    await fireEvent.press(screen.getByRole('button', { name: 'Annuler' }));
+    expect(onCancel).toHaveBeenCalled();
+    await render(<CreateExerciseForm onCreated={jest.fn()} />);
+    expect(screen.queryByRole('button', { name: 'Annuler' })).toBeNull();
+  });
+});
+
 describe('CreateExerciseForm regions', () => {
   it('offers the regions of the muscle, and forgets one that no longer fits', async () => {
     const onCreated = jest.fn();

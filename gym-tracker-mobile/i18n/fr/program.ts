@@ -26,7 +26,6 @@ export const program = {
     hint: 'Le matériel décide du pas de charge et des disques, le type de mouvement du temps de repos.',
     submit: "Créer l'exercice",
     save: 'Enregistrer',
-    back: 'Retour à la liste',
     full: 'Tu as déjà {max} exercices à toi : supprimes-en un pour en créer un autre.',
   },
   editor: {

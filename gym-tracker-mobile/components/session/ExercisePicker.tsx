@@ -256,7 +256,6 @@ export function ExercisePicker({
                 region={region === 'all' ? undefined : region}
                 initialName={query.trim()}
                 onCreated={pick}
-                onCancel={() => setCreating(false)}
               />
             </ScrollView>
           ) : (
