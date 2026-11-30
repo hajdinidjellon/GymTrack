@@ -44,7 +44,7 @@ export const profile: Dictionary['profile'] = {
     rpe: 'Precise RPE',
     rpeOn: '6 to 10',
     rpeOff: 'No',
-    rpeHint: 'After a set, an RPE from 6 to 10 instead of Easy / Just right / All out. Tap to change.',
+    rpeHint: 'After a set, an RPE from 6 to 10 instead of Easy / Good / All out. Tap to change.',
   },
   language: {
     title: 'Language',

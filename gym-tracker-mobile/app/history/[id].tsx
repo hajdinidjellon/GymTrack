@@ -184,7 +184,7 @@ export default function WorkoutScreen() {
   );
 }
 
-/** "1   80 kg × 10   Juste bien", warm-ups marked and not numbered. */
+/** "1   80 kg × 10   Bien", warm-ups marked and not numbered. */
 function SetLines({ sets, timed, assisted }: { sets: LoggedSet[]; timed?: boolean; assisted?: boolean }) {
   const preciseRpe = useSettingsStore((s) => s.settings.preciseRpe);
   let n = 0;

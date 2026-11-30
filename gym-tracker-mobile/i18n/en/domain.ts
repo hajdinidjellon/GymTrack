@@ -74,7 +74,7 @@ export const domain: Dictionary['domain'] = {
 
   effort: {
     easy: 'Easy',
-    good: 'Just right',
+    good: 'Good',
     max: 'All out',
   },
 

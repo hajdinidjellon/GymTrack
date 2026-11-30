@@ -69,7 +69,7 @@ describe('catalog names', () => {
 
 describe('labels in English', () => {
   it('reads the constants in the current language', () => {
-    expect(Object.values(EFFORT_LABELS)).toEqual(['Easy', 'Just right', 'All out']);
+    expect(Object.values(EFFORT_LABELS)).toEqual(['Easy', 'Good', 'All out']);
     expect(LOADING_SUFFIX.perHand).toBe('each dumbbell');
     expect(Object.values(MUSCLE_LABELS)).toEqual([
       'Chest',
