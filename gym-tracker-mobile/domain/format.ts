@@ -8,6 +8,12 @@ export function formatDay(date: Date | string): string {
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
+/** "Novembre 2026" */
+export function formatMonth(date: Date): string {
+  const text = date.toLocaleDateString(localeTag(), { month: 'long', year: 'numeric' });
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
 /** "Mar. 14 oct." */
 export function formatShortDay(date: Date | string): string {
   const d = typeof date === 'string' ? new Date(date) : date;
