@@ -103,6 +103,22 @@ describe('ExercisePicker', () => {
     expect(onPick).toHaveBeenCalledWith(EXERCISES.squat);
   });
 
+  it('shows an own exercise under every part of the body it works', async () => {
+    useSettingsStore.setState({
+      settings: {
+        ...DEFAULT_SETTINGS,
+        customExercises: [
+          { name: 'Presse Panatta', equipment: 'machine', category: 'compound', muscleGroups: ['chest', 'triceps'] },
+        ],
+      },
+    });
+    await renderPicker();
+    await fireEvent.press(screen.getByRole('tab', { name: 'Triceps' }));
+    expect(choices()).toContain('Choisir Presse Panatta');
+    // A catalog press stays under its main muscle only
+    expect(choices()).not.toContain('Choisir Développé couché');
+  });
+
   it('puts the user’s own exercises first', async () => {
     const own = {
       name: 'Écarté Panatta',

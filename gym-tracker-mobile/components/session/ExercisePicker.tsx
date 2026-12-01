@@ -6,6 +6,7 @@ import { border, colors, fonts, hardShadow, pressOffset, radius, space } from '@
 import {
   aliasMatch,
   exercisesByPopularity,
+  filedUnder,
   MUSCLE_LABELS,
   namesOf,
   regionOf,
@@ -81,9 +82,9 @@ export function ExercisePicker({
     const everything = exercisesByPopularity(own);
     // Only the muscles that have exercises: « Bras » stays for old own exercises
     const muscles = (Object.keys(MUSCLE_LABELS) as MuscleGroup[]).filter((m) =>
-      everything.some((d) => d.muscleGroups[0] === m),
+      everything.some((d) => filedUnder(d, m)),
     );
-    const ofMuscle = tab === 'all' ? [] : everything.filter((d) => d.muscleGroups[0] === tab);
+    const ofMuscle = tab === 'all' ? [] : everything.filter((d) => filedUnder(d, tab));
     // Haut, milieu, bas des pecs… only the ones with exercises
     const regions = tab === 'all' ? [] : regionsOf(tab).filter((r) => ofMuscle.some((d) => regionOf(d) === r));
     const shown = region === 'all' ? ofMuscle : ofMuscle.filter((d) => regionOf(d) === region);

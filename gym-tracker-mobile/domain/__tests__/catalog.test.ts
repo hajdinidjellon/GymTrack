@@ -11,6 +11,7 @@ import {
   EXERCISES,
   equipmentShown,
   exercisesByPopularity,
+  filedUnder,
   findDay,
   findExerciseDef,
   getSplit,
@@ -28,6 +29,7 @@ import {
   withOverride,
 } from '@/domain/programs';
 import { findCurrent } from '@/domain/sessionCursor';
+import type { CustomExercise } from '@/types';
 import { EXERCISE_NAMES_EN } from '@/i18n/exerciseNames';
 import { active } from './fixtures';
 
@@ -255,6 +257,23 @@ describe('own exercises', () => {
     expect(exercisesByPopularity(own)[0]?.name).toBe('Écarté Panatta');
     expect(alternativesFor(EXERCISES.pecdeck, own)[0]?.name).toBe('Écarté Panatta');
     expect(programDays('ppl', { 'ppl/Push': ['Écarté Panatta'] }, own)[0]?.exercises[0]?.name).toBe('Écarté Panatta');
+  });
+
+  it('keep the other muscles they work, the main one first, and show under each', () => {
+    const input = { equipment: 'machine' as const, category: 'compound' as const, muscle: 'chest' as const };
+    const made = makeCustomExercise({
+      ...input,
+      name: 'Presse Panatta',
+      also: ['triceps', 'chest', 'triceps', 'arms', 'shoulders'],
+    });
+    expect(made).toMatchObject({ muscleGroups: ['chest', 'triceps', 'shoulders'] });
+    const def = { ...(made as CustomExercise), custom: true };
+    expect(filedUnder(def, 'chest')).toBe(true);
+    expect(filedUnder(def, 'triceps')).toBe(true);
+    expect(filedUnder(def, 'back')).toBe(false);
+    // The catalog stays under its main muscle: the bench press is not a triceps exercise
+    expect(filedUnder(EXERCISES.bench, 'triceps')).toBe(false);
+    expect(filedUnder(EXERCISES.bench, 'chest')).toBe(true);
   });
 
   it('are created from the form, with a clean and unique name', () => {
