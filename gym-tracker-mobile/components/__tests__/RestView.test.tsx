@@ -87,7 +87,7 @@ describe('RestView', () => {
   it('asks how it felt only right after a set', async () => {
     const s = session();
     await render(<RestView next={findCurrent(s.exercises)} restEndsAt={s.restEndsAt!} total={120} />);
-    expect(screen.queryByText("Comment c'était ?")).toBeNull();
+    expect(screen.queryByText(/^Comment c'était \?/)).toBeNull();
   });
 
   it('does not ask how a warm-up felt', async () => {
@@ -101,7 +101,7 @@ describe('RestView', () => {
         rateable={false}
       />,
     );
-    expect(screen.queryByText("Comment c'était ?")).toBeNull();
+    expect(screen.queryByText(/^Comment c'était \?/)).toBeNull();
     expect(screen.getByText('Échauffement validé · annuler')).toBeOnTheScreen();
   });
 

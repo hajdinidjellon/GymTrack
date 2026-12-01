@@ -53,7 +53,7 @@ export const program = {
     bodyweight: 'Tu commences à {min} reps, puis une rep de plus à chaque séance réussie, sans plafond.',
     weighted: "Tu montes d'une rep par séance jusqu'à {max}, puis on ajoute du poids et tu repars à {min}.",
     timed: 'Tu tiens {min} s, puis 5 s de plus à chaque séance réussie.',
-    reset: 'Revenir à {sets} × {min}–{max} (ton objectif)',
+    reset: 'Revenir à {sets} séries de {min} à {max} (réglage de départ)',
     similar: 'Pareil pour les exercices similaires',
   },
   custom: {

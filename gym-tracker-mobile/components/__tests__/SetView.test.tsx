@@ -220,16 +220,21 @@ describe('SetView set menu', () => {
     await renderCurrentSet();
     await fireEvent(screen.getByLabelText('Série 2, 62,5 kilos, 10 reps, à venir'), 'longPress');
     expect(screen.getByRole('header', { name: 'Série 2' })).toBeOnTheScreen();
-    for (const name of ['Ajouter une dégressive après', 'Jusqu’à l’échec', 'Supprimer la série', 'Annuler']) {
+    for (const name of [
+      'Ajouter une série plus légère juste après',
+      'Série à fond (jusqu’à l’échec)',
+      'Supprimer la série',
+      'Annuler',
+    ]) {
       expect(choice(name)).toBeOnTheScreen();
     }
     // Not validated yet: nothing to correct
-    expect(choice('Modifier le poids ou les reps')).toBeNull();
-    await choose('Ajouter une dégressive après');
+    expect(choice('Modifier la charge ou les reps')).toBeNull();
+    await choose('Ajouter une série plus légère juste après');
     expect(sets()[2]).toMatchObject({ setType: 'drop', weight: 50 });
 
     await fireEvent(screen.getByLabelText('Série 2, 62,5 kilos, 10 reps, à venir'), 'longPress');
-    await choose('Jusqu’à l’échec');
+    await choose('Série à fond (jusqu’à l’échec)');
     expect(sets()[1]!.setType).toBe('failure');
   });
 
@@ -239,9 +244,9 @@ describe('SetView set menu', () => {
     expect(screen.getByText('Dégr.')).toBeOnTheScreen();
     await fireEvent(screen.getByLabelText('Dégressive, 50 kilos, 10 reps, à venir'), 'longPress');
     expect(screen.getByRole('header', { name: 'Série dégressive' })).toBeOnTheScreen();
-    expect(choice('Ajouter une dégressive après')).toBeOnTheScreen();
+    expect(choice('Ajouter une série plus légère juste après')).toBeOnTheScreen();
     expect(choice('Supprimer la série')).toBeOnTheScreen();
-    expect(choice('Jusqu’à l’échec')).toBeNull();
+    expect(choice('Série à fond (jusqu’à l’échec)')).toBeNull();
   });
 
   it("opens the same menu from a visible '⋯' on every set", async () => {
@@ -281,14 +286,14 @@ describe('SetView set menu', () => {
     await fireEvent.press(screen.getAllByLabelText('Options de la série')[0]!);
     expect(screen.getByRole('header', { name: 'Échauffement' })).toBeOnTheScreen();
     expect(choice("Supprimer l'échauffement")).toBeOnTheScreen();
-    expect(choice('Ajouter une dégressive après')).toBeNull();
+    expect(choice('Ajouter une série plus légère juste après')).toBeNull();
   });
 
   it('corrects a validated set: the weight or the reps typed wrong', async () => {
     useSessionStore.getState().completeSet('bench', 0);
     await renderCurrentSet();
     await fireEvent.press(screen.getAllByLabelText('Options de la série')[0]!);
-    await choose('Modifier le poids ou les reps');
+    await choose('Modifier la charge ou les reps');
     // On iOS the edit sheet waits for the menu to be gone
     await act(() => jest.advanceTimersByTime(600));
     expect(screen.getByRole('header', { name: 'Modifier · Série 1' })).toBeOnTheScreen();

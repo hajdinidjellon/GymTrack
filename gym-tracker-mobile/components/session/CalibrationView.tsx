@@ -217,7 +217,7 @@ export function CalibrationView({ exercise }: { exercise: ActiveExercise }) {
             }}
           />
           <StickerButton
-            label={t('session.calibration.weightOnly')}
+            label={t('session.calibration.weightOnly', { kg: formatKg(weight) })}
             variant="ghost"
             size="small"
             onPress={() => {

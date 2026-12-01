@@ -54,7 +54,7 @@ export const program: Dictionary['program'] = {
     bodyweight: 'You start at {min} reps, then one more rep each successful session, no ceiling.',
     weighted: 'You add one rep per session up to {max}, then we add weight and you go back to {min}.',
     timed: 'You hold {min} s, then 5 s more after each successful session.',
-    reset: 'Back to {sets} × {min}–{max} (your goal)',
+    reset: 'Back to {sets} sets of {min} to {max} (the default)',
     similar: 'Same for similar exercises',
   },
   custom: {
