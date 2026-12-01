@@ -103,7 +103,7 @@ export const profile: Dictionary['profile'] = {
     asLogged: 'As logged',
     bothSidesHint: 'Plate-loaded machines and dumbbells count double. Tap to change.',
     asLoggedHint: 'One side, one dumbbell, as you log it. Tap to change.',
-    transfer: 'Backup, import',
+    transfer: 'Backup, sharing, import',
     transferValue: 'CSV, Strong, Hevy',
     transferHint: 'Back up, restore, import from Strong or Hevy, export as CSV.',
   },

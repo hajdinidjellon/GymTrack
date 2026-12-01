@@ -46,7 +46,7 @@ app/
   days/[name].tsx          ← one day: add, remove, drag to reorder its exercises, "+ superset" chains one with the next
   settings/gym.tsx         ← "Ma salle": bar, collars, plates, machine steps, « Compter les 2 côtés » (Profil → Réglages)
   settings/app.tsx         ← "Application": language and appearance, applied at once (Profil → Réglages)
-  data/index.tsx           ← "Tes données": backup, restore, import from Strong or Hevy, CSV export (Profil → Sauvegarde, import)
+  data/index.tsx           ← "Tes données": share the program with a friend, backup, restore, import from Strong or Hevy, CSV export (Profil → Sauvegarde, partage, import)
 ```
 
 ### Layers — enforced by ESLint (`import/no-restricted-paths`)
@@ -86,6 +86,7 @@ A layer never imports a layer above it. Always import with `@/`.
 - `hold.ts` — the timer of a held set (plank…): 3 s countdown, then the hold. Timed exercises (`timed`) count seconds in `reps`, progress by `rule.repStep` (5 s).
 - `strength.ts` — estimated 1RM (Epley, ≤ 12 reps) and records per number of reps, for the exercise page.
 - `backup.ts` — the backup file (JSON, validated on restore), merging sessions by id.
+- `share.ts` — a program sent to a friend (Profil → Tes données → « Avec un pote »): program, goal, the settings per exercise (`SHARED_SETTINGS`) and their weights as estimated 1RMs (`strengthOf`), never their gym, phone settings or history. `applyShare` puts the friend's settings over the receiver's, exercise by exercise; their weights become the start of exercises the receiver has no record of (through `profile.prs`, read by `planLift`).
 - `importWorkouts.ts` — Strong and Hevy CSV exports to sessions; names matched to the catalog from the Hevy and Strong names it knows (`catalog/importNames.ts`), else only when movement and equipment agree (the word in brackets: Barbell, Cable, Smith Machine…).
 - `ownDays.ts` — days the user adds to a program (`settings.ownDays`): named, renamed, removed; an empty one is never the next session (`hasExercises`).
 - `customProgram.ts` — « Mon programme » (split `custom`): the user names the program (`settings.programName`) and every session (`ownDays.custom`), from nothing or copied from another program with its exercises (`draftFrom`, `customProgramSettings`). Asked in the onboarding (« Autre ») and in Profil → Programme. `programTitle` shows its name. It keeps one session at least and never gets the switch suggestion.

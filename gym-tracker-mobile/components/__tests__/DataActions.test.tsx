@@ -65,6 +65,61 @@ describe('DataActions', () => {
     });
   });
 
+  it('shares the program with a friend, named after who sends it', async () => {
+    useProfileStore.setState({
+      profile: { name: 'Djellon', goal: 'muscle', program: { split: 'ppl', perWeek: 3 }, prs: [], bodyStats: [] },
+    });
+    await render(<DataActions />);
+    await press('Partager mon programme');
+    const [name, content] = shared.mock.calls[0]!;
+    expect(name).toBe('okilo-programme-djellon.json');
+    const file = JSON.parse(content);
+    expect(file).toMatchObject({ app: 'okilo', kind: 'program', from: 'Djellon', program: { split: 'ppl' } });
+    expect(file.prs.map((p: { exercise: string }) => p.exercise)).toEqual(['Développé couché']);
+    expect(file).not.toHaveProperty('workouts');
+  });
+
+  it('takes a friend’s program after asking, and keeps the sessions already done', async () => {
+    const friend = JSON.stringify({
+      app: 'okilo',
+      kind: 'program',
+      version: 1,
+      from: 'Djellon',
+      goal: 'force',
+      program: { split: 'ul', perWeek: 4 },
+      settings: { customDays: { 'ul/Haut': ['Développé couché'] }, barWeight: 10 },
+      prs: [{ exercise: 'Squat', weight: 120, reps: 5, oneRepMax: 140, date: '2026-11-01' }],
+    });
+    picked.mockResolvedValue(friend);
+    await render(<DataActions />);
+    await press('Ouvrir le programme d’un pote');
+    expect(lastAlert()[0]).toBe('Prendre le programme de Djellon ?');
+    expect(lastAlert()[1]).toContain('séances, avec leurs exercices');
+    expect(lastAlert()[1]).toContain('Ses charges te servent de départ');
+    const confirm = (lastAlert()[2] as AlertButton[]).find((b) => b.text === 'Prendre ce programme')!;
+    confirm.onPress!();
+    await flush();
+    await flush();
+    expect(useProfileStore.getState().profile).toMatchObject({ goal: 'force', program: { split: 'ul', perWeek: 4 } });
+    expect(useProfileStore.getState().profile?.prs.map((p) => p.exercise)).toEqual(['Squat']);
+    expect(useSettingsStore.getState().settings.customDays).toEqual({ 'ul/Haut': ['Développé couché'] });
+    // Their gym is not sent, and the sessions already done stay
+    expect(useSettingsStore.getState().settings.barWeight).toBe(DEFAULT_SETTINGS.barWeight);
+    expect(useWorkoutStore.getState().workouts.map((w) => w.id)).toEqual(['w1']);
+    expect(lastAlert()[0]).toBe('C’est ton programme maintenant');
+  });
+
+  it('refuses a file that is not a program, and a share with no profile yet', async () => {
+    picked.mockResolvedValueOnce('{"app":"okilo","version":1,"workouts":[]}');
+    await render(<DataActions />);
+    await press('Ouvrir le programme d’un pote');
+    expect(lastAlert()).toEqual(['Ça n’a pas marché', 'Ce fichier n’est pas un programme Okilo.']);
+    useProfileStore.setState({ profile: null });
+    await press('Partager mon programme');
+    expect(lastAlert()[1]).toContain('pas encore de programme');
+    expect(shared).not.toHaveBeenCalled();
+  });
+
   it('restores a backup after asking, and says what came back', async () => {
     const backup = JSON.stringify({
       app: 'okilo',

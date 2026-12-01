@@ -2,9 +2,31 @@ import type { Dictionary } from '@/i18n/fr';
 
 export const data: Dictionary['data'] = {
   title: 'Your data',
-  subtitle: 'Everything stays on your phone. Here you keep a copy, or bring your sessions over from another app.',
+  subtitle:
+    'Everything stays on your phone. Here you keep a copy, share your program, or bring your sessions over from another app.',
   failTitle: 'That didn’t work',
   failText: 'The file could not be opened. Try again.',
+
+  share: {
+    title: 'With a friend',
+    text: 'Send your program to a friend (WhatsApp, AirDrop…): your sessions, exercises, sets and reps, settings and weights. They make it their own afterwards.',
+    send: 'Share my program',
+    receive: 'Open a friend’s program',
+    shareTitle: 'Okilo · my program',
+    noProfile: 'Answer the first questions first: there is no program to share yet.',
+    confirmTitle: 'Take {from}’s program?',
+    confirmTitleNoName: 'Take this program?',
+    confirmText: {
+      one: '{count} session, with its exercises and settings. Your past sessions and your gym stay the same.',
+      other: '{count} sessions, with their exercises and settings. Your past sessions and your gym stay the same.',
+    },
+    confirmWeights: 'Their weights are your start on the exercises you have never done.',
+    confirm: 'Take this program',
+    doneTitle: 'It’s your program now',
+    doneText: 'Your next session follows it. Change anything in Profile → My sessions.',
+    notShare: 'This file is not an Okilo program.',
+    newerVersion: 'This program comes from a newer version of Okilo. Update the app, then try again.',
+  },
 
   backup: {
     title: 'Backup',

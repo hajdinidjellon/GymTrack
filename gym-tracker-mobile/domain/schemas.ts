@@ -121,7 +121,7 @@ export const workoutSchema: z.ZodType<Workout> = z.object({
 /** A session read back from disk, the cloud or a file: brought within the bounds first. */
 export const storedWorkoutSchema: z.ZodType<Workout> = z.preprocess(fitWorkout, workoutSchema);
 
-const prSchema: z.ZodType<PersonalRecord> = z.object({
+export const prSchema: z.ZodType<PersonalRecord> = z.object({
   exercise: z.string().min(1).max(100),
   weight,
   reps,
@@ -130,18 +130,24 @@ const prSchema: z.ZodType<PersonalRecord> = z.object({
   videoUrl: z.string().url().optional(),
 });
 
+export const goalSchema = z.enum(['muscle', 'force', 'forme']);
+
+export const programSchema = z.object({
+  split: z.enum(['ppl', 'ul', 'fb', 'glutes', 'custom']),
+  perWeek: z.number().int().min(1).max(7),
+  schedule: z.array(z.string().max(60).nullable()).length(7).optional(),
+});
+
+export const sessionMinutesSchema = z.number().int().min(15).max(240);
+
 export const profileSchema: z.ZodType<UserProfile> = z.object({
   name: z.string().max(100).optional(),
-  goal: z.enum(['muscle', 'force', 'forme']),
-  program: z.object({
-    split: z.enum(['ppl', 'ul', 'fb', 'glutes', 'custom']),
-    perWeek: z.number().int().min(1).max(7),
-    schedule: z.array(z.string().max(60).nullable()).length(7).optional(),
-  }),
+  goal: goalSchema,
+  program: programSchema,
   experience: z.enum(['new', 'months', 'years']).optional(),
   sex: z.enum(['male', 'female']).optional(),
   ageGroup: z.enum(['16', '25', '35', '45', '55']).optional(),
-  sessionMinutes: z.number().int().min(15).max(240).optional(),
+  sessionMinutes: sessionMinutesSchema.optional(),
   prs: z.array(prSchema).max(500),
   bodyStats: z
     .array(

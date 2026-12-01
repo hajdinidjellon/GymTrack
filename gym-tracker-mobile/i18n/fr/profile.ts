@@ -103,7 +103,7 @@ export const profile = {
     asLogged: 'Comme noté',
     bothSidesHint: 'Machines à disques et haltères comptent double. Touche pour changer.',
     asLoggedHint: 'Un côté, une haltère, comme tu le notes. Touche pour changer.',
-    transfer: 'Sauvegarde, import',
+    transfer: 'Sauvegarde, partage, import',
     transferValue: 'CSV, Strong, Hevy',
     transferHint: 'Sauvegarder, restaurer, importer depuis Strong ou Hevy, exporter en CSV.',
   },

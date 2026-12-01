@@ -1,9 +1,32 @@
 /** Your data: backup, restore, import from another app, spreadsheet export. */
 export const data = {
   title: 'Tes données',
-  subtitle: 'Tout reste sur ton téléphone. Ici, tu en gardes une copie ou tu ramènes tes séances d’une autre app.',
+  subtitle:
+    'Tout reste sur ton téléphone. Ici, tu en gardes une copie, tu partages ton programme ou tu ramènes tes séances d’une autre app.',
   failTitle: 'Ça n’a pas marché',
   failText: 'Le fichier n’a pas pu être ouvert. Réessaie.',
+
+  share: {
+    title: 'Avec un pote',
+    text: 'Envoie ton programme à un ami (WhatsApp, AirDrop…) : tes séances, tes exercices, tes séries et reps, tes réglages et tes charges. Il en fait ce qu’il veut ensuite.',
+    send: 'Partager mon programme',
+    receive: 'Ouvrir le programme d’un pote',
+    shareTitle: 'Okilo · mon programme',
+    noProfile: 'Termine d’abord tes premières questions : il n’y a pas encore de programme à partager.',
+    confirmTitle: 'Prendre le programme de {from} ?',
+    confirmTitleNoName: 'Prendre ce programme ?',
+    confirmText: {
+      one: '{count} séance, avec ses exercices et ses réglages. Tes séances déjà faites et ta salle ne changent pas.',
+      other:
+        '{count} séances, avec leurs exercices et leurs réglages. Tes séances déjà faites et ta salle ne changent pas.',
+    },
+    confirmWeights: 'Ses charges te servent de départ sur les exercices que tu n’as jamais faits.',
+    confirm: 'Prendre ce programme',
+    doneTitle: 'C’est ton programme maintenant',
+    doneText: 'Ta prochaine séance le suit. Tu peux tout changer dans Profil → Mes séances.',
+    notShare: 'Ce fichier n’est pas un programme Okilo.',
+    newerVersion: 'Ce programme vient d’une version plus récente de Okilo. Mets l’app à jour, puis réessaie.',
+  },
 
   backup: {
     title: 'Sauvegarde',
