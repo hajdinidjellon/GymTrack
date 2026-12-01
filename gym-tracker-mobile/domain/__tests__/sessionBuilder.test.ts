@@ -443,7 +443,7 @@ describe('last time and reason', () => {
     expect(targetLabel(targets)).toBe('2 × 5 · 165 kg');
     expect(targetLoad(targets)).toBe('165 kg × 5');
     const rule = { kind: 'double' as const, sets: 3, repMin: 3, repMax: 5, increment: 2.5 };
-    expect(reasonLabel({ decision: 'add_reps', rule, targets })).toContain('Ton top set reste tel quel');
+    expect(reasonLabel({ decision: 'add_reps', rule, targets })).toContain('Ta série lourde reste telle quelle');
   });
 
   it.each<[ProgressionDecision, number, string]>([
@@ -522,9 +522,9 @@ describe('labels', () => {
   it.each<[ProgressionDecision, string]>([
     ['add_reps', '+1 rep'],
     ['add_two_reps', '+2 reps'],
-    ['hold', 'même cible'],
+    ['hold', 'on refait pareil'],
     ['add_weight', '+2,5 kg'],
-    ['repeat', 'même cible'],
+    ['repeat', 'on refait pareil'],
     ['deload', 'allégé'],
     ['ease', 'à ta mesure'],
     ['start', 'départ'],

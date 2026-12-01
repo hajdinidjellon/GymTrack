@@ -52,6 +52,8 @@ export default function Preview() {
     (today && splitId ? { ...today, split: splitId, extra: false } : undefined);
   const plan = ctx && day ? planDay(day, ctx) : null;
   if (!plan || !splitId || !today || !day) return null;
+  // The very first session: nothing to calculate from yet, and no other session to pick
+  const first = ctx.workouts.length === 0;
 
   const start = () => {
     useSessionStore.getState().startSession(plan.name, toActiveExercises(plan));
@@ -85,7 +87,13 @@ export default function Preview() {
           { minutes: plan.minutes },
         )}
         title={dayName(plan.name)}
-        subtitle={t(day.extra ? 'session.preview.extraSubtitle' : 'session.preview.subtitle')}
+        subtitle={t(
+          day.extra
+            ? 'session.preview.extraSubtitle'
+            : first
+              ? 'session.preview.firstSubtitle'
+              : 'session.preview.subtitle',
+        )}
       />
       {plan.dropped ? (
         // Raccourcie pour tenir dans le temps habituel : on le dit, l'exercice peut toujours être ajouté
@@ -94,50 +102,54 @@ export default function Preview() {
         </Text>
       ) : null}
 
-      <Text size={14} weight="bold" color={colors.inkMuted}>
-        {t('session.preview.otherDay')}
-      </Text>
-      <ScrollView
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        style={{ marginHorizontal: -space.gutter, marginTop: 8, marginBottom: space.lg, flexGrow: 0 }}
-        contentContainerStyle={{ paddingHorizontal: space.gutter, gap: 8 }}
-      >
-        {days.map((d) => {
-          const on = d.name === plan.name;
-          return (
-            <Pressable
-              key={d.name}
-              onPress={() => setPicked(d.name)}
-              accessibilityRole="radio"
-              accessibilityState={{ selected: on }}
-              accessibilityLabel={t(
-                d.extra
-                  ? 'session.preview.dayExtraA11y'
-                  : d.name === today.name
-                    ? 'session.preview.dayTodayA11y'
-                    : 'session.preview.dayA11y',
-                { name: dayName(d.name) },
-              )}
-              style={{
-                minHeight: 44,
-                paddingHorizontal: 18,
-                borderRadius: radius.pill,
-                borderWidth: on ? border.strong : border.base,
-                // Hors programme : en pointillés tant qu'on ne l'a pas choisie
-                borderStyle: d.extra && !on ? 'dashed' : 'solid',
-                borderColor: d.extra && !on ? colors.inkFaint : colors.outlineStrong,
-                backgroundColor: on ? colors.coralSoft : colors.card,
-                justifyContent: 'center',
-              }}
-            >
-              <Text size={16} weight={on ? 'black' : 'titleMedium'}>
-                {dayName(d.name)}
-              </Text>
-            </Pressable>
-          );
-        })}
-      </ScrollView>
+      {first ? null : (
+        <>
+          <Text size={14} weight="bold" color={colors.inkMuted}>
+            {t('session.preview.otherDay')}
+          </Text>
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            style={{ marginHorizontal: -space.gutter, marginTop: 8, marginBottom: space.lg, flexGrow: 0 }}
+            contentContainerStyle={{ paddingHorizontal: space.gutter, gap: 8 }}
+          >
+            {days.map((d) => {
+              const on = d.name === plan.name;
+              return (
+                <Pressable
+                  key={d.name}
+                  onPress={() => setPicked(d.name)}
+                  accessibilityRole="radio"
+                  accessibilityState={{ selected: on }}
+                  accessibilityLabel={t(
+                    d.extra
+                      ? 'session.preview.dayExtraA11y'
+                      : d.name === today.name
+                        ? 'session.preview.dayTodayA11y'
+                        : 'session.preview.dayA11y',
+                    { name: dayName(d.name) },
+                  )}
+                  style={{
+                    minHeight: 44,
+                    paddingHorizontal: 18,
+                    borderRadius: radius.pill,
+                    borderWidth: on ? border.strong : border.base,
+                    // Hors programme : en pointillés tant qu'on ne l'a pas choisie
+                    borderStyle: d.extra && !on ? 'dashed' : 'solid',
+                    borderColor: d.extra && !on ? colors.inkFaint : colors.outlineStrong,
+                    backgroundColor: on ? colors.coralSoft : colors.card,
+                    justifyContent: 'center',
+                  }}
+                >
+                  <Text size={16} weight={on ? 'black' : 'titleMedium'}>
+                    {dayName(d.name)}
+                  </Text>
+                </Pressable>
+              );
+            })}
+          </ScrollView>
+        </>
+      )}
 
       <DayExercisesEditor
         split={day.split}

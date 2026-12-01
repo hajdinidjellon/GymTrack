@@ -91,7 +91,7 @@ describe('labels in English', () => {
       'My program (yours)',
     ]);
     expect(GOALS.map((g) => g.title)).toEqual(['Build muscle', 'Get stronger', 'Stay in shape']);
-    expect(GOALS[1]!.sub).toBe('5 × 3–5 reps, heavy');
+    expect(GOALS[1]!.sub).toBe('5 sets of 3 to 5 reps, heavy');
     expect(WEEKDAY_NAMES.join(' ')).toBe('Monday Tuesday Wednesday Thursday Friday Saturday Sunday');
     expect(WEEKDAYS[0]).toBe('Mon');
     setLocale('fr');
@@ -146,7 +146,7 @@ describe('the plan in English', () => {
     expect(deltaLabel({ decision: 'add_weight', rule })).toBe('+2.5 kg');
     expect(deltaLabel({ decision: 'add_reps', rule })).toBe('+1 rep');
     expect(deltaLabel({ decision: 'add_two_reps', rule })).toBe('+2 reps');
-    expect(deltaLabel({ decision: 'hold', rule })).toBe('same target');
+    expect(deltaLabel({ decision: 'hold', rule })).toBe('same again');
     expect(deltaLabel({ decision: 'deload', rule })).toBe('lighter');
     expect(deltaLabel({ decision: 'comeback', rule })).toBe('comeback');
     expect(deltaLabel({ decision: 'start', rule })).toBe('start');

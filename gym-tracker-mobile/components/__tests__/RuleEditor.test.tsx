@@ -46,7 +46,7 @@ describe('RuleEditor', () => {
   it('goes back to the goal rule', async () => {
     const onReset = jest.fn();
     await render(<RuleEditor rule={{ ...base, sets: 5 }} base={base} custom onChange={jest.fn()} onReset={onReset} />);
-    await fireEvent.press(screen.getByRole('button', { name: /Revenir à 3 × 8–12/ }));
+    await fireEvent.press(screen.getByRole('button', { name: /Revenir à 3 séries de 8 à 12/ }));
     expect(onReset).toHaveBeenCalled();
   });
 
@@ -62,7 +62,7 @@ describe('RuleEditor', () => {
       expect(screen.getByRole('button', { name: 'Sets: plus 1' })).toBeOnTheScreen();
       expect(screen.getByLabelText('Min reps: 8')).toBeOnTheScreen();
       expect(screen.getByText(/up to 12, then we add weight and you go back to 8/)).toBeOnTheScreen();
-      await fireEvent.press(screen.getByRole('button', { name: 'Back to 3 × 8–12 (your goal)' }));
+      await fireEvent.press(screen.getByRole('button', { name: 'Back to 3 sets of 8 to 12 (the default)' }));
       expect(onReset).toHaveBeenCalled();
     });
   });

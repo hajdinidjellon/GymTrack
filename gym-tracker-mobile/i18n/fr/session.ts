@@ -45,6 +45,8 @@ export const session = {
     chosenEyebrow: 'Séance choisie · ~{minutes} min',
     subtitle: 'Charges et reps calculées depuis tes dernières séances. Touche un exercice pour le détail.',
     otherDay: "Envie d'une autre séance ?",
+    firstSubtitle:
+      'Ta première séance : tu choisis ta charge sur chaque exercice, ensuite on calcule tout. Touche un exercice pour voir la démo.',
     dayA11y: 'Séance {name}',
     dayTodayA11y: 'Séance {name}, prévue aujourd’hui',
     dayExtraA11y: 'Séance {name}, hors programme, pour une fois',
@@ -60,7 +62,7 @@ export const session = {
     firstTime: 'première fois',
     weightToPick: 'Charge à choisir',
     perSideA11y: 'Par côté : {plates}',
-    calibrate: 'Régler',
+    calibrate: 'À choisir',
     remove: 'Retirer {name}',
     equipment: {
       barbell: 'Barre',
@@ -103,7 +105,7 @@ export const session = {
 
   swap: {
     a11y: "Changer d'exercice, à la place de {name}",
-    button: 'Changer d’exo',
+    button: 'Changer d’exercice',
     title: "Changer d'exercice",
     sameMuscle: 'Même muscle · {muscle}',
     keep: 'Garder ce changement pour mes prochaines séances {day}',
@@ -143,7 +145,7 @@ export const session = {
 
   calibration: {
     firstTime: 'Première fois',
-    startBar: "Charge ta barre de départ. Ensuite, on s'occupe de tout.",
+    startBar: "Choisis le poids à mettre sur la barre. Ensuite, on s'occupe de tout.",
     startOther: "Choisis ta charge de départ. Ensuite, on s'occupe de tout.",
     knowMax: 'Tu connais ton max ?',
     maxTitle: 'Ton max sur 1 rep',
@@ -154,8 +156,8 @@ export const session = {
     suggested: 'conseillé',
     presetSuggestedA11y: '{kg} kilos, conseillé',
     start: 'Commencer à {kg} kg',
-    startAndLog: 'Série faite : {kg} kg × {reps}',
-    weightOnly: 'Choisir la charge seulement',
+    startAndLog: 'Déjà faite : {kg} kg × {reps}',
+    weightOnly: 'Pas encore faite : je la fais à {kg} kg',
   },
 
   doLater: {
@@ -164,7 +166,7 @@ export const session = {
   },
 
   effort: {
-    question: "Comment c'était ?",
+    question: "Comment c'était ? Ça règle ta prochaine séance.",
     rpeQuestion: 'RPE de la série ? (10 = plus rien en réserve)',
     rpe: 'RPE {rpe}',
   },
@@ -179,10 +181,10 @@ export const session = {
 
   missed: {
     title: 'Combien de reps ?',
-    hint: 'Objectif {target}. Pas grave : la prochaine séance en tient compte.',
-    hintWeight: 'Objectif {target} à {kg} kg. Pas grave : la prochaine séance en tient compte.',
+    hint: 'Prévu : {target}. Pas grave, la prochaine séance en tient compte.',
+    hintWeight: 'Prévu : {target} à {kg} kg. Pas grave, la prochaine séance en tient compte.',
     option: '{n} reps',
-    optionTarget: '{n} reps (objectif)',
+    optionTarget: '{n} reps (prévu)',
     save: 'Enregistrer {n} reps',
   },
 
@@ -203,7 +205,7 @@ export const session = {
     nextSet: 'Ensuite · série {n}',
     nextWarmup: 'Ensuite · échauffement {n}',
     nextDrop: 'Ensuite · dégressive',
-    weightToSet: 'Charge à régler',
+    weightToSet: 'Charge à choisir',
     skip: 'Passer le repos',
     undoA11y: 'Annuler la dernière série',
     undoBatchA11y: { one: 'Annuler la série validée', other: 'Annuler les {count} séries validées' },
@@ -310,18 +312,18 @@ export const session = {
     title: 'Série {n}',
     titleDrop: 'Série dégressive',
     titleWarmup: 'Échauffement',
-    addDrop: 'Ajouter une dégressive après',
-    failure: 'Jusqu’à l’échec',
+    addDrop: 'Ajouter une série plus légère juste après',
+    failure: 'Série à fond (jusqu’à l’échec)',
     normal: 'Série normale',
     delete: 'Supprimer la série',
     deleteWarmup: "Supprimer l'échauffement",
-    edit: 'Modifier le poids ou les reps',
+    edit: 'Modifier la charge ou les reps',
     editHint: 'Tu t’es trompé en validant ? Corrige-la.',
   },
 
   editSet: {
     title: 'Modifier · {set}',
-    hint: 'Le poids et les reps que tu as vraiment faits. Le reste de la séance ne bouge pas.',
+    hint: 'La charge et les reps que tu as vraiment faites. Le reste de la séance ne bouge pas.',
   },
 
   hold: {

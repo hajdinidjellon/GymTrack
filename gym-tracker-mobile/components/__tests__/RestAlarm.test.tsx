@@ -70,6 +70,6 @@ describe('RestAlarm', () => {
     useSessionStore.getState().completeSet('squat', 1);
     jest.advanceTimersByTime(90_000);
     await render(<RestAlarm />);
-    expect(screen.getByText('Charge à régler')).toBeTruthy();
+    expect(screen.getByText('Charge à choisir')).toBeTruthy();
   });
 });

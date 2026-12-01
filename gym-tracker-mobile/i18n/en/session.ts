@@ -45,6 +45,8 @@ export const session: Dictionary['session'] = {
     chosenEyebrow: 'Chosen workout · ~{minutes} min',
     subtitle: 'Weights and reps worked out from your last workouts. Tap an exercise for the details.',
     otherDay: 'Feel like another workout?',
+    firstSubtitle:
+      'Your first session: you pick your weight on each exercise, then we work out the rest. Tap an exercise to see the demo.',
     dayA11y: '{name} workout',
     dayTodayA11y: '{name} workout, planned for today',
     dayExtraA11y: '{name} workout, off program, just this once',
@@ -58,7 +60,7 @@ export const session: Dictionary['session'] = {
     firstTime: 'first time',
     weightToPick: 'Weight to pick',
     perSideA11y: 'Per side: {plates}',
-    calibrate: 'Set up',
+    calibrate: 'Your pick',
     remove: 'Remove {name}',
     equipment: {
       barbell: 'Barbell',
@@ -141,7 +143,7 @@ export const session: Dictionary['session'] = {
 
   calibration: {
     firstTime: 'First time',
-    startBar: "Load your starting bar. We'll handle the rest.",
+    startBar: "Pick the weight to put on the bar. We'll handle the rest.",
     startOther: "Pick your starting weight. We'll handle the rest.",
     knowMax: 'Know your max?',
     maxTitle: 'Your one-rep max',
@@ -152,8 +154,8 @@ export const session: Dictionary['session'] = {
     suggested: 'suggested',
     presetSuggestedA11y: '{kg} kilos, suggested',
     start: 'Start at {kg} kg',
-    startAndLog: 'Set done: {kg} kg × {reps}',
-    weightOnly: 'Only choose the weight',
+    startAndLog: 'Already done: {kg} kg × {reps}',
+    weightOnly: 'Not done yet: I do it at {kg} kg',
   },
 
   doLater: {
@@ -162,7 +164,7 @@ export const session: Dictionary['session'] = {
   },
 
   effort: {
-    question: 'How was it?',
+    question: 'How was it? It sets your next session.',
     rpeQuestion: 'RPE of the set? (10 = nothing left)',
     rpe: 'RPE {rpe}',
   },
@@ -177,10 +179,10 @@ export const session: Dictionary['session'] = {
 
   missed: {
     title: 'How many reps?',
-    hint: 'Target {target}. No big deal: next workout takes it into account.',
-    hintWeight: 'Target {target} at {kg} kg. No big deal: next workout takes it into account.',
+    hint: 'Planned: {target}. No big deal, the next session takes it into account.',
+    hintWeight: 'Planned: {target} at {kg} kg. No big deal, the next session takes it into account.',
     option: '{n} reps',
-    optionTarget: '{n} reps (target)',
+    optionTarget: '{n} reps (planned)',
     save: 'Save {n} reps',
   },
 
@@ -201,7 +203,7 @@ export const session: Dictionary['session'] = {
     nextSet: 'Next · set {n}',
     nextWarmup: 'Next · warm-up {n}',
     nextDrop: 'Next · drop set',
-    weightToSet: 'Weight to set',
+    weightToSet: 'Weight to pick',
     skip: 'Skip rest',
     undoA11y: 'Undo the last set',
     undoBatchA11y: { one: 'Undo the set just done', other: 'Undo the {count} sets just done' },
@@ -308,8 +310,8 @@ export const session: Dictionary['session'] = {
     title: 'Set {n}',
     titleDrop: 'Drop set',
     titleWarmup: 'Warm-up',
-    addDrop: 'Add a drop set after',
-    failure: 'To failure',
+    addDrop: 'Add a lighter set right after',
+    failure: 'All-out set (to failure)',
     normal: 'Normal set',
     delete: 'Delete the set',
     deleteWarmup: 'Delete the warm-up',

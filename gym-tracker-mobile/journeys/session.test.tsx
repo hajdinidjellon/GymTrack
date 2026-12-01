@@ -148,7 +148,7 @@ describe('session', () => {
     await j.restEnds();
     await j.tap(screen.getAllByLabelText('Options de la série')[0]!.props.accessibilityLabel as string);
     j.sheet('menu de la série');
-    await j.tap('Modifier le poids ou les reps');
+    await j.tap('Modifier la charge ou les reps');
     await j.pause();
     j.sheet('modifier la série');
     await j.tap('Moins une rep');

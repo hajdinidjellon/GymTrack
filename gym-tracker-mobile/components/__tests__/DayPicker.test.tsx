@@ -13,12 +13,12 @@ describe('DayPicker', () => {
     expect(screen.getByRole('radio', { name: 'Séance Push, prévue aujourd’hui' })).toBeSelected();
     expect(screen.getByRole('radio', { name: 'Séance Pull' })).toBeOnTheScreen();
     expect(screen.queryByText('Full body')).toBeNull();
-    expect(screen.getByRole('button', { name: 'Autre chose, pour une fois ?' })).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: 'Une séance hors programme, pour une fois' })).toBeOnTheScreen();
   });
 
   it('offers Haut, Bas, one Full body and the own session off program', async () => {
     await render(<DayPicker days={days} current="Push" today="Push" onChoose={() => undefined} />);
-    await fireEvent.press(screen.getByRole('button', { name: 'Autre chose, pour une fois ?' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Une séance hors programme, pour une fois' }));
     expect(screen.getByText('Ou, pour une fois, hors programme')).toBeOnTheScreen();
     for (const name of ['Haut', 'Bas', 'Full body']) {
       expect(screen.getByRole('radio', { name: `Séance ${name}, hors programme` })).toBeOnTheScreen();
@@ -31,7 +31,7 @@ describe('DayPicker', () => {
   it('picks the own session, even before it has exercises', async () => {
     const onChoose = jest.fn();
     await render(<DayPicker days={days} current="Push" today="Push" onChoose={onChoose} />);
-    await fireEvent.press(screen.getByRole('button', { name: 'Autre chose, pour une fois ?' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Une séance hors programme, pour une fois' }));
     await fireEvent.press(screen.getByRole('radio', { name: OWN }));
     expect(onChoose).toHaveBeenCalledWith('Ma séance');
   });
@@ -39,6 +39,6 @@ describe('DayPicker', () => {
   it('opens the other sessions when one of them is the current one', async () => {
     await render(<DayPicker days={days} current="Ma séance" today="Push" onChoose={() => undefined} />);
     expect(screen.getByRole('radio', { name: OWN })).toBeSelected();
-    expect(screen.queryByRole('button', { name: 'Autre chose, pour une fois ?' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Une séance hors programme, pour une fois' })).toBeNull();
   });
 });

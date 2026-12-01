@@ -631,6 +631,8 @@ describe('isRateable', () => {
       'row',
       50,
     );
-    expect(s.exercises[0]!.reason).toBe('Ta charge de départ : on ajuste dès la prochaine fois.');
+    expect(s.exercises[0]!.reason).toBe(
+      'Tu as choisi cette charge pour commencer. Dès la prochaine séance, on calcule pour toi.',
+    );
   });
 });
