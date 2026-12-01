@@ -4,6 +4,7 @@ import { colors, space } from '@/constants/theme';
 import { backupFileName, makeBackup, parseBackup } from '@/domain/backup';
 import { workoutsToCsv } from '@/domain/exportCsv';
 import { importWorkouts, type ImportResult } from '@/domain/importWorkouts';
+import { applyShare, makeShare, parseShare, shareFileName, shareSummary } from '@/domain/share';
 import { pickTextFile, shareFile } from '@/services/files';
 import { logger } from '@/services/logger';
 import { useProfileStore } from '@/stores/profileStore';
@@ -72,6 +73,60 @@ export function restoreBackup() {
   });
 }
 
+/** "Partager mon programme": the file for a friend, through the share sheet. */
+export function shareProgram() {
+  return guarded('share', async () => {
+    const profile = useProfileStore.getState().profile;
+    if (!profile) {
+      Alert.alert(t('data.failTitle'), t('data.share.noProfile'));
+      return;
+    }
+    const content = makeShare(
+      { profile, settings: useSettingsStore.getState().settings, workouts: useWorkoutStore.getState().workouts },
+      new Date(),
+    );
+    await shareFile(shareFileName(profile.name), content, 'application/json', t('data.share.shareTitle'));
+  });
+}
+
+/** "Ouvrir le programme d'un pote": what it brings, asked first, then it is theirs. */
+export function receiveProgram() {
+  return guarded('receive', async () => {
+    const profile = useProfileStore.getState().profile;
+    if (!profile) {
+      Alert.alert(t('data.failTitle'), t('data.share.noProfile'));
+      return;
+    }
+    const text = await pickTextFile(ANY);
+    if (text === null) return;
+    const share = parseShare(text);
+    if (typeof share === 'string') {
+      Alert.alert(t('data.failTitle'), t(share === 'newerVersion' ? 'data.share.newerVersion' : 'data.share.notShare'));
+      return;
+    }
+    const { sessions, weights } = shareSummary(share);
+    const lines = [t('data.share.confirmText', { count: sessions })];
+    if (weights > 0) lines.push(t('data.share.confirmWeights'));
+    Alert.alert(
+      share.from ? t('data.share.confirmTitle', { from: share.from }) : t('data.share.confirmTitleNoName'),
+      lines.join('\n\n'),
+      [
+        { text: t('common.cancel'), style: 'cancel' },
+        {
+          text: t('data.share.confirm'),
+          onPress: () =>
+            void guarded('receive', async () => {
+              const next = applyShare({ profile, settings: useSettingsStore.getState().settings }, share);
+              await useProfileStore.getState().saveProfile(next.profile);
+              useSettingsStore.getState().updateSettings(next.settings);
+              Alert.alert(t('data.share.doneTitle'), t('data.share.doneText'));
+            }),
+        },
+      ],
+    );
+  });
+}
+
 /** What the import did, one line per fact, nothing hidden. */
 export function importSummary(result: ImportResult, added: number): string {
   const source = result.source === 'strong' ? 'Strong' : 'Hevy';
@@ -112,6 +167,20 @@ export function exportCsv() {
 export function DataActions() {
   return (
     <View style={{ gap: space.lg }}>
+      <Section title={t('data.share.title')} text={t('data.share.text')}>
+        <StickerButton
+          label={t('data.share.send')}
+          variant="secondary"
+          size="small"
+          onPress={() => void shareProgram()}
+        />
+        <StickerButton
+          label={t('data.share.receive')}
+          variant="secondary"
+          size="small"
+          onPress={() => void receiveProgram()}
+        />
+      </Section>
       <Section title={t('data.backup.title')} text={t('data.backup.text')}>
         <StickerButton label={t('data.backup.create')} size="small" onPress={() => void createBackup()} />
         <StickerButton
