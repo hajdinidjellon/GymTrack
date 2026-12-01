@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, jest } from '@jest/globals';
 import React from 'react';
 import { fireEvent, render, screen } from '@testing-library/react-native';
-import { TabBar } from '@/components/navigation/TabBar';
+import { tabIndexAt, TabBar } from '@/components/navigation/TabBar';
 import { setLocale } from '@/i18n';
 
 async function setup(index: number) {
@@ -34,6 +34,25 @@ describe('TabBar', () => {
     const navigation = await setup(0);
     await fireEvent.press(screen.getByRole('tab', { name: "Aujourd'hui" }));
     expect(navigation.navigateToTab).not.toHaveBeenCalled();
+  });
+});
+
+describe('TabBar bubble', () => {
+  it('draws one bubble once the rail has its size', async () => {
+    await setup(2);
+    expect(screen.queryByTestId('tab-bubble')).toBeNull();
+    await fireEvent(screen.getByTestId('tab-rail'), 'layout', { nativeEvent: { layout: { width: 330, height: 68 } } });
+    expect(screen.getByTestId('tab-bubble')).toBeOnTheScreen();
+    expect(screen.getByRole('tab', { name: 'Profil' })).toBeSelected();
+  });
+
+  it('finds the tab under the finger, never outside the rail', () => {
+    // 330 wide, padding 6, gap 6: three slots of 108
+    expect(tabIndexAt(20, 330, 3)).toBe(0);
+    expect(tabIndexAt(165, 330, 3)).toBe(1);
+    expect(tabIndexAt(300, 330, 3)).toBe(2);
+    expect(tabIndexAt(-40, 330, 3)).toBe(0);
+    expect(tabIndexAt(900, 330, 3)).toBe(2);
   });
 });
 
