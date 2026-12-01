@@ -277,6 +277,14 @@ export const MUSCLE_LABELS: Record<MuscleGroup, string> = {
 /** Where an exercise can be filed. "Bras" stays for old data, biceps and triceps replace it. */
 export const MUSCLE_CHOICES = (Object.keys(MUSCLE_LABELS) as MuscleGroup[]).filter((m) => m !== 'arms');
 
+/**
+ * Shown under this muscle's tab: the exercises it is the main muscle of, and the user's own
+ * exercises that also work it (their "triceps + pecs" shows under both).
+ */
+export function filedUnder(def: ExerciseDef, muscle: MuscleGroup): boolean {
+  return def.muscleGroups[0] === muscle || (!!def.custom && def.muscleGroups.includes(muscle));
+}
+
 /** The catalog, then the user's own exercises. */
 export function allExercises(own: CustomExercise[] = []): ExerciseDef[] {
   return [...Object.values(EXERCISES), ...own.map((e) => ({ ...e, custom: true }))];
@@ -382,7 +390,10 @@ export function makeCustomExercise(
     name: string;
     equipment: Equipment;
     category: ExerciseCategory;
+    /** The main one: the exercise is filed there. */
     muscle: MuscleGroup;
+    /** The other muscles it works ("triceps" for a press of one's own). */
+    also?: MuscleGroup[];
     /** Kept only when it belongs to the muscle. */
     region?: MuscleRegion;
     timed?: boolean;
@@ -406,7 +417,7 @@ export function makeCustomExercise(
     name,
     equipment: input.equipment,
     category: input.category,
-    muscleGroups: [input.muscle],
+    muscleGroups: [input.muscle, ...new Set((input.also ?? []).filter((m) => m !== input.muscle && m !== 'arms'))],
   };
   if (input.region && regionsOf(input.muscle).includes(input.region)) made.region = input.region;
   return input.timed ? { ...made, timed: true } : made;
